@@ -3,6 +3,7 @@
 
   const STORAGE_KEY = "studyGameState_v2";
   const AUTO_ADVANCE_DELAY_MS = 700;
+  const BUBBLE_MAX_LIVES = 5;
   const GAME_MODES = {
     KEYWORD: "keywordCompletion",
     BUILDER: "sentenceBuilder",
@@ -29,6 +30,7 @@
     backHomeBtn: document.getElementById("back-home-btn"),
     gameModeLabel: document.getElementById("game-mode-label"),
     questionSelect: document.getElementById("question-select"),
+    bubbleLives: document.getElementById("bubble-lives"),
     resetBtn: document.getElementById("reset-btn"),
     progressBarFill: document.getElementById("progress-bar-fill"),
     progressCount: document.getElementById("progress-count"),
@@ -43,6 +45,8 @@
     bubbleCannon: document.getElementById("bubble-cannon"),
     studyFooter: document.getElementById("study-footer"),
     wordBank: document.getElementById("word-bank"),
+    bubbleInputWrap: document.getElementById("bubble-input-wrap"),
+    bubbleInput: document.getElementById("bubble-input"),
     prevBtn: document.getElementById("prev-btn"),
     nextBtn: document.getElementById("next-btn"),
     keywordProgress: document.getElementById("keyword-progress")
@@ -75,11 +79,11 @@
     rafId: null,
     stepKey: null,
     bubbles: [],
-    projectile: null,
+    projectiles: [],
+    rainDrops: [],
     aimAngle: -Math.PI / 2,
     lastTs: 0,
-    flashBlankKey: null,
-    flashTimer: null
+    lockedBubbleId: null
   };
 
   let autoAdvanceTimer = null;
@@ -374,6 +378,8 @@
       filledBlanks: {},
       placedPhrases: {},
       wordBankOrders: {},
+      lives: BUBBLE_MAX_LIVES,
+      isGameOver: false,
       isCompleted: false
     };
   }
@@ -422,7 +428,8 @@
           cleanBlankMap[blankKey] = {
             keywordId: kw.id,
             answer: kw.answer,
-            isCorrect: Boolean(entry.isCorrect)
+            isCorrect: Boolean(entry.isCorrect),
+            missed: Boolean(entry.missed)
           };
         }
 
@@ -476,7 +483,14 @@
       }
     }
 
+    if (Number.isInteger(rawQState.lives)) {
+      clean.lives = Math.min(BUBBLE_MAX_LIVES, Math.max(0, rawQState.lives));
+    }
+
+    clean.isGameOver = mode === GAME_MODES.BUBBLE && (Boolean(rawQState.isGameOver) || clean.lives <= 0);
+
     clean.isCompleted =
+      !clean.isGameOver &&
       Boolean(rawQState.isCompleted) &&
       steps.length > 0 &&
       clean.completedStepIds.length === steps.length;
@@ -817,6 +831,19 @@
     dom.progressCount.textContent = `${completed}/${total} câu`;
     dom.progressPercent.textContent = `${percent}%`;
     dom.progressBarFill.style.width = `${percent}%`;
+
+    if (mode === GAME_MODES.BUBBLE) {
+      dom.bubbleLives.hidden = false;
+      const lives = typeof qState.lives === "number" ? qState.lives : BUBBLE_MAX_LIVES;
+      let heartsHtml = "";
+      for (let i = 0; i < BUBBLE_MAX_LIVES; i += 1) {
+        heartsHtml += i < lives ? '<span class="heart-active">♥</span>' : '<span class="heart-lost">♡</span>';
+      }
+      dom.bubbleLives.innerHTML = heartsHtml;
+    } else {
+      dom.bubbleLives.hidden = true;
+      dom.bubbleLives.innerHTML = "";
+    }
   }
 
   function renderCurrentKeywordSentence(sentence, step, filledMap, activeBlankKey) {
@@ -1216,20 +1243,43 @@
 
   /* ---------------- Bubble Shooter Engine ---------------- */
 
+  function normalizeStrictVietnamese(str) {
+    return String(str || "")
+      .normalize("NFC")
+      .replace(/[“”]/g, '"')
+      .replace(/[‘’]/g, "'")
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, " ");
+  }
+
+  function stripVietnameseMarks(str) {
+    return normalizeStrictVietnamese(str)
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/đ/g, "d");
+  }
+
+  function findFirstUnfilledMatchingBlank(step, filledMap, answer) {
+    for (const blank of step.blanks) {
+      if (!filledMap[blank.key] && blank.keyword.answer === answer) {
+        return blank;
+      }
+    }
+    return null;
+  }
+
   function stopBubbleArena() {
     if (bubbleSim.rafId !== null) {
       cancelAnimationFrame(bubbleSim.rafId);
       bubbleSim.rafId = null;
     }
-    if (bubbleSim.flashTimer !== null) {
-      clearTimeout(bubbleSim.flashTimer);
-      bubbleSim.flashTimer = null;
-    }
-    bubbleSim.flashBlankKey = null;
-    bubbleSim.projectile = null;
+    bubbleSim.projectiles = [];
     bubbleSim.bubbles = [];
+    bubbleSim.rainDrops = [];
     bubbleSim.stepKey = null;
     bubbleSim.lastTs = 0;
+    bubbleSim.lockedBubbleId = null;
 
     if (dom.bubbleLayer) {
       dom.bubbleLayer.innerHTML = "";
@@ -1242,7 +1292,7 @@
     }
   }
 
-  function renderBubbleSentenceBox(step, filledMap, activeBlankKey) {
+  function renderBubbleSentenceBox(step, filledMap) {
     dom.bubbleSentenceBox.innerHTML = "";
 
     if (step.sectionTitle) {
@@ -1277,21 +1327,14 @@
         } else {
           const blankKey = `${sentence.id}::${part.placeholder}`;
           const filled = filledMap[blankKey];
-          const isActive = blankKey === activeBlankKey;
-          const isFlashingWrong = bubbleSim.flashBlankKey === blankKey;
 
           const span = document.createElement("span");
           span.className = "blank-slot";
           if (filled && filled.isCorrect) {
-            span.classList.add("blank-slot--correct");
+            span.classList.add(filled.missed ? "blank-slot--missed" : "blank-slot--correct");
             span.textContent = filled.answer;
           } else {
             span.textContent = "_______";
-            if (isFlashingWrong) {
-              span.classList.add("blank-slot--flash-wrong");
-            } else if (isActive) {
-              span.classList.add("blank-slot--active");
-            }
           }
           p.appendChild(span);
         }
@@ -1301,134 +1344,221 @@
     }
   }
 
-  function updateCannonAimFromClient(clientX, clientY) {
-    const rect = dom.bubbleArena.getBoundingClientRect();
-    if (rect.width <= 0 || rect.height <= 0) return;
+  function renderBubbleTextHighlight(bubble, typedRaw) {
+    const label = bubble.keyword.answer;
+    const strictTyped = normalizeStrictVietnamese(typedRaw);
+    const strictTarget = normalizeStrictVietnamese(label);
+    const strippedTyped = stripVietnameseMarks(typedRaw);
+    const strippedTarget = stripVietnameseMarks(label);
 
-    const cannonX = rect.width / 2;
-    const cannonY = rect.height - 34;
-    const targetX = clientX - rect.left;
-    const targetY = clientY - rect.top;
+    const isStrictPrefix = strictTyped.length > 0 && strictTarget.startsWith(strictTyped);
+    const isLoosePrefix = strippedTyped.length > 0 && strippedTarget.startsWith(strippedTyped);
 
-    let angle = Math.atan2(targetY - cannonY, targetX - cannonX);
-    if (angle > -0.16 && angle <= Math.PI / 2) angle = -0.16;
-    if (angle < -Math.PI + 0.16 || angle > Math.PI / 2) angle = -Math.PI + 0.16;
+    bubble.el.classList.toggle("bubble-node--locked", isStrictPrefix || isLoosePrefix);
+
+    if (isStrictPrefix) {
+      const trimmedLower = label.trim().toLowerCase();
+      let matchLen = 0;
+      let typedIdx = 0;
+      const normalizedChars = strictTyped.replace(/\s+/g, " ");
+      for (let i = 0; i < label.length && typedIdx < normalizedChars.length; i += 1) {
+        const ch = label[i].toLowerCase().replace(/[“”]/g, '"').replace(/[‘’]/g, "'");
+        if (/\s/.test(ch) && /\s/.test(normalizedChars[typedIdx])) {
+          matchLen = i + 1;
+          while (i + 1 < label.length && /\s/.test(label[i + 1])) {
+            i += 1;
+            matchLen = i + 1;
+          }
+          typedIdx += 1;
+        } else if (ch === normalizedChars[typedIdx]) {
+          matchLen = i + 1;
+          typedIdx += 1;
+        } else if (trimmedLower) {
+          break;
+        }
+      }
+
+      bubble.el.innerHTML = "";
+      if (matchLen > 0) {
+        const spanTyped = document.createElement("span");
+        spanTyped.className = "bubble-typed";
+        spanTyped.textContent = label.slice(0, matchLen);
+        bubble.el.appendChild(spanTyped);
+      }
+      const spanRest = document.createElement("span");
+      spanRest.textContent = label.slice(matchLen);
+      bubble.el.appendChild(spanRest);
+    } else {
+      bubble.el.textContent = label;
+    }
+
+    return isStrictPrefix || isLoosePrefix;
+  }
+
+  function updateCannonAngleToBubble(bubble) {
+    const arenaW = dom.bubbleArena.clientWidth;
+    const arenaH = dom.bubbleArena.clientHeight;
+    if (!arenaW || !arenaH || !bubble) return;
+
+    const cannonX = arenaW / 2;
+    const cannonY = arenaH - 22;
+    const bx = bubble.x + bubble.w / 2;
+    const by = bubble.y + bubble.h / 2;
+
+    let angle = Math.atan2(by - cannonY, bx - cannonX);
+    if (angle > -0.14 && angle <= Math.PI / 2) angle = -0.14;
+    if (angle < -Math.PI + 0.14 || angle > Math.PI / 2) angle = -Math.PI + 0.14;
 
     bubbleSim.aimAngle = angle;
     const deg = ((angle + Math.PI / 2) * 180) / Math.PI;
     dom.bubbleCannon.style.transform = `rotate(${deg.toFixed(1)}deg)`;
   }
 
-  function fireBubbleProjectile(clientX, clientY) {
-    if (state.activeGame !== GAME_MODES.BUBBLE) return;
-    if (bubbleSim.projectile) return;
-
-    const activeBubbles = bubbleSim.bubbles.filter((b) => !b.popped);
-    if (activeBubbles.length === 0) return;
-
-    updateCannonAimFromClient(clientX, clientY);
-
-    const rect = dom.bubbleArena.getBoundingClientRect();
-    const cannonX = rect.width / 2;
-    const cannonY = rect.height - 34;
-    const speed = 960;
-
-    bubbleSim.projectile = {
-      x: cannonX,
-      y: cannonY,
-      vx: Math.cos(bubbleSim.aimAngle) * speed,
-      vy: Math.sin(bubbleSim.aimAngle) * speed,
-      radius: 9
-    };
-  }
-
-  function handleBubbleHit(bubble) {
+  function resolveBubbleFilled(bubble, missed) {
     if (state.activeGame !== GAME_MODES.BUBBLE) return;
 
     const meta = getCurrentMeta();
     const qState = getCurrentQState();
-    if (qState.isCompleted) return;
+    if (!qState || qState.isCompleted || qState.isGameOver) return;
 
     const step = meta.steps[qState.currentStepIndex];
     if (!step) return;
 
     const filledMap = qState.filledBlanks[step.id] || {};
-    const activeBlankKey = getActiveBlankKey(step, filledMap);
-    if (!activeBlankKey) return;
-
-    const targetBlank = step.blanks.find((b) => b.key === activeBlankKey);
+    const targetBlank = findFirstUnfilledMatchingBlank(step, filledMap, bubble.keyword.answer);
     if (!targetBlank) return;
 
-    const isCorrect = bubble.keyword.answer === targetBlank.keyword.answer;
-
-    if (isCorrect) {
-      bubble.popped = true;
-      bubble.el.classList.add("bubble-node--pop");
-      setTimeout(() => {
-        if (bubble.el.parentNode) {
-          bubble.el.parentNode.removeChild(bubble.el);
-        }
-      }, 200);
-
-      qState.filledBlanks[step.id] = {
-        ...filledMap,
-        [activeBlankKey]: {
-          keywordId: bubble.keyword.id,
-          answer: bubble.keyword.answer,
-          isCorrect: true
-        }
-      };
-
-      const allCorrect = isKeywordStepCorrect(step, qState.filledBlanks[step.id]);
-      if (allCorrect && !qState.completedStepIds.includes(step.id)) {
-        qState.completedStepIds.push(step.id);
+    qState.filledBlanks[step.id] = {
+      ...filledMap,
+      [targetBlank.key]: {
+        keywordId: bubble.keyword.id,
+        answer: bubble.keyword.answer,
+        isCorrect: true,
+        missed: Boolean(missed)
       }
+    };
 
-      saveState();
-      renderHeader();
-      renderBubbleSentenceBox(
-        step,
-        qState.filledBlanks[step.id],
-        getActiveBlankKey(step, qState.filledBlanks[step.id])
-      );
-      renderFooter();
-
-      if (allCorrect) {
-        scheduleAutoAdvance(GAME_MODES.BUBBLE, meta.question.id, qState.currentStepIndex);
-      }
-    } else {
+    if (missed) {
       playSadTrombone();
-      bubble.el.classList.add("bubble-node--wrong");
-      bubble.y = Math.max(12, bubble.y - 44);
-      setTimeout(() => {
-        bubble.el.classList.remove("bubble-node--wrong");
-      }, 550);
-
-      if (bubbleSim.flashTimer !== null) {
-        clearTimeout(bubbleSim.flashTimer);
+      const currentLives = typeof qState.lives === "number" ? qState.lives : BUBBLE_MAX_LIVES;
+      qState.lives = Math.max(0, currentLives - 1);
+      if (qState.lives <= 0) {
+        qState.isGameOver = true;
+        saveState();
+        stopBubbleArena();
+        render();
+        return;
       }
-      bubbleSim.flashBlankKey = activeBlankKey;
-      renderBubbleSentenceBox(step, filledMap, activeBlankKey);
-      bubbleSim.flashTimer = setTimeout(() => {
-        bubbleSim.flashBlankKey = null;
-        bubbleSim.flashTimer = null;
-        if (state.activeGame === GAME_MODES.BUBBLE && !getCurrentQState().isCompleted) {
-          const curMeta = getCurrentMeta();
-          const curQState = getCurrentQState();
-          const curStep = curMeta.steps[curQState.currentStepIndex];
-          if (curStep) {
-            const curFilled = curQState.filledBlanks[curStep.id] || {};
-            renderBubbleSentenceBox(curStep, curFilled, getActiveBlankKey(curStep, curFilled));
-          }
+    }
+
+    const updatedFilled = qState.filledBlanks[step.id];
+    const allDone = isKeywordStepCorrect(step, updatedFilled);
+    if (allDone && !qState.completedStepIds.includes(step.id)) {
+      qState.completedStepIds.push(step.id);
+    }
+
+    saveState();
+    renderHeader();
+    renderBubbleSentenceBox(step, updatedFilled);
+    renderFooter();
+
+    if (allDone) {
+      scheduleAutoAdvance(GAME_MODES.BUBBLE, meta.question.id, qState.currentStepIndex);
+    }
+  }
+
+  function fireShotAtBubble(bubble) {
+    bubble.targeted = true;
+    bubble.el.classList.add("bubble-node--locked");
+    updateCannonAngleToBubble(bubble);
+
+    const arenaW = dom.bubbleArena.clientWidth || 600;
+    const arenaH = dom.bubbleArena.clientHeight || 400;
+    const cannonX = arenaW / 2;
+    const cannonY = arenaH - 24;
+
+    bubbleSim.projectiles.push({
+      x: cannonX,
+      y: cannonY,
+      target: bubble,
+      speed: 2200,
+      radius: 7
+    });
+  }
+
+  function handleBubbleInputChange() {
+    if (state.activeGame !== GAME_MODES.BUBBLE) return;
+    const qState = getCurrentQState();
+    if (!qState || qState.isCompleted || qState.isGameOver) return;
+
+    const typedRaw = dom.bubbleInput.value;
+    const strictTyped = normalizeStrictVietnamese(typedRaw);
+    const active = bubbleSim.bubbles.filter((b) => !b.popped && !b.targeted);
+    const visibleActive = active.filter((b) => b.y + b.h > 0);
+
+    // Find exact strict Vietnamese match among visible bubbles (prefer lowest bubble first)
+    if (strictTyped.length > 0) {
+      const exactMatches = visibleActive
+        .filter((b) => normalizeStrictVietnamese(b.keyword.answer) === strictTyped)
+        .sort((a, b) => b.y - a.y);
+
+      if (exactMatches.length > 0) {
+        const target = exactMatches[0];
+        dom.bubbleInput.value = "";
+        for (const b of active) {
+          if (b !== target) renderBubbleTextHighlight(b, "");
         }
-      }, 550);
+        fireShotAtBubble(target);
+        return;
+      }
+    }
+
+    // Highlight matching prefix & rotate cannon toward lowest locked visible bubble
+    const lockedList = [];
+    for (const b of active) {
+      const isMatch = b.y + b.h > 0 && renderBubbleTextHighlight(b, typedRaw);
+      if (isMatch) lockedList.push(b);
+    }
+
+    if (lockedList.length > 0) {
+      lockedList.sort((a, b) => b.y - a.y);
+      updateCannonAngleToBubble(lockedList[0]);
+    }
+  }
+
+  function handleBubbleInputKeyDown(event) {
+    if (state.activeGame !== GAME_MODES.BUBBLE) return;
+
+    if (event.key === "Escape") {
+      dom.bubbleInput.value = "";
+      handleBubbleInputChange();
+      return;
+    }
+
+    if (event.key === "Enter") {
+      event.preventDefault();
+      const typed = normalizeStrictVietnamese(dom.bubbleInput.value);
+      if (!typed) return;
+
+      const visibleActive = bubbleSim.bubbles.filter((b) => !b.popped && !b.targeted && b.y + b.h > 0);
+      const exact = visibleActive.find((b) => normalizeStrictVietnamese(b.keyword.answer) === typed);
+
+      if (exact) {
+        handleBubbleInputChange();
+      } else {
+        playSadTrombone();
+        dom.bubbleInput.classList.add("bubble-input--wrong");
+        setTimeout(() => dom.bubbleInput.classList.remove("bubble-input--wrong"), 400);
+        dom.bubbleInput.value = "";
+        handleBubbleInputChange();
+      }
     }
   }
 
   function spawnBubblesForStep(step, filledMap, qState) {
     dom.bubbleLayer.innerHTML = "";
     bubbleSim.bubbles = [];
-    bubbleSim.projectile = null;
+    bubbleSim.projectiles = [];
 
     const usedIds = new Set(Object.values(filledMap).map((entry) => entry.keywordId));
     const orderedIds = ensureWordBankOrder(qState, step, step.keywords);
@@ -1446,10 +1576,19 @@
     }
 
     const arenaW = Math.max(dom.bubbleArena.clientWidth, 320);
-    const arenaH = Math.max(dom.bubbleArena.clientHeight, 260);
-    const dangerY = Math.max(120, arenaH - 66);
-    const count = pendingKeywords.length;
     const shuffledPalettes = shuffleArray(BUBBLE_PALETTES);
+
+    // Initialize rain particles for dark night sky
+    bubbleSim.rainDrops = [];
+    for (let i = 0; i < 45; i += 1) {
+      bubbleSim.rainDrops.push({
+        x: Math.random() * arenaW,
+        y: Math.random() * 600,
+        len: 8 + Math.random() * 14,
+        speed: 45 + Math.random() * 55,
+        alpha: 0.06 + Math.random() * 0.1
+      });
+    }
 
     pendingKeywords.forEach((kw, idx) => {
       const palette = shuffledPalettes[idx % shuffledPalettes.length];
@@ -1465,17 +1604,14 @@
       const w = el.offsetWidth || 120;
       const h = el.offsetHeight || 44;
 
-      const laneRatio = (idx % 3 === 0 ? 0.22 : idx % 3 === 1 ? 0.72 : 0.47);
-      const jitter = (Math.random() - 0.5) * 40;
-      const maxX = Math.max(10, arenaW - w - 10);
-      const x = Math.min(maxX, Math.max(10, arenaW * laneRatio - w / 2 + jitter));
+      const laneRatio = idx % 3 === 0 ? 0.24 : idx % 3 === 1 ? 0.74 : 0.49;
+      const jitter = (Math.random() - 0.5) * 48;
+      const maxX = Math.max(12, arenaW - w - 12);
+      const x = Math.min(maxX, Math.max(12, arenaW * laneRatio - w / 2 + jitter));
 
-      const usableH = Math.max(60, dangerY - h - 56);
-      const yStep = usableH / Math.max(count, 1);
-      const y = Math.min(dangerY - h - 24, 14 + idx * Math.min(yStep, 76));
-
-      const speedX = (Math.random() < 0.5 ? -1 : 1) * (12 + Math.random() * 14);
-      const speedY = 10 + Math.random() * 7;
+      // Stagger entries smoothly from top so bubbles never crowd each other
+      const y = 12 - idx * 84;
+      const fallSpeed = kw.answer.length > 16 ? 15 : 19;
 
       el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
 
@@ -1486,9 +1622,10 @@
         y,
         w,
         h,
-        vx: speedX,
-        vy: speedY,
-        popped: false
+        vx: (Math.random() < 0.5 ? -1 : 1) * (8 + Math.random() * 8),
+        vy: fallSpeed,
+        popped: false,
+        targeted: false
       });
     });
   }
@@ -1500,7 +1637,7 @@
     }
 
     const qState = getCurrentQState();
-    if (!qState || qState.isCompleted) {
+    if (!qState || qState.isCompleted || qState.isGameOver) {
       bubbleSim.rafId = null;
       return;
     }
@@ -1516,51 +1653,61 @@
         dom.bubbleFxCanvas.height = arenaH;
       }
 
-      const dangerY = arenaH - 66;
-      const cannonX = arenaW / 2;
-      const cannonY = arenaH - 34;
-
+      const dangerY = arenaH - 42;
       const active = bubbleSim.bubbles.filter((b) => !b.popped);
 
-      // Move bubbles gently downward with wall bounce and soft separation
-      for (const b of active) {
-        b.x += b.vx * dt;
-        b.y += b.vy * dt;
+      // If no bubble is currently visible on screen, gently pull the next waiting bubble into view
+      const anyVisible = active.some((b) => !b.targeted && b.y + b.h > 8);
+      if (!anyVisible) {
+        const nextWaiting = active
+          .filter((b) => !b.targeted)
+          .sort((a, b) => b.y - a.y)[0];
+        if (nextWaiting && nextWaiting.y < 10) {
+          const shift = 10 - nextWaiting.y;
+          for (const b of active) {
+            if (!b.targeted) b.y += shift;
+          }
+        }
+      }
 
-        const maxX = Math.max(8, arenaW - b.w - 8);
-        if (b.x <= 8) {
-          b.x = 8;
+      const missedThisFrame = [];
+      for (const b of active) {
+        if (b.targeted) continue;
+
+        b.y += b.vy * dt;
+        if (b.y + b.h > 0) {
+          b.x += b.vx * dt;
+        }
+
+        const maxX = Math.max(10, arenaW - b.w - 10);
+        if (b.x <= 10) {
+          b.x = 10;
           b.vx = Math.abs(b.vx);
         } else if (b.x >= maxX) {
           b.x = maxX;
           b.vx = -Math.abs(b.vx);
         }
 
-        if (b.y + b.h >= dangerY - 10) {
-          b.y = 8;
+        if (b.y + b.h >= dangerY) {
+          missedThisFrame.push(b);
         }
       }
 
-      for (let i = 0; i < active.length; i += 1) {
-        for (let j = i + 1; j < active.length; j += 1) {
-          const a = active[i];
-          const b = active[j];
-          const ax = a.x + a.w / 2;
-          const ay = a.y + a.h / 2;
-          const bx = b.x + b.w / 2;
-          const by = b.y + b.h / 2;
-          const minDx = (a.w + b.w) / 2 + 8;
-          const minDy = (a.h + b.h) / 2 + 16;
-          const dx = ax - bx;
-          const dy = ay - by;
+      // Soft horizontal separation for visible bubbles
+      const visible = active.filter((b) => !b.targeted && b.y + b.h > 0);
+      for (let i = 0; i < visible.length; i += 1) {
+        for (let j = i + 1; j < visible.length; j += 1) {
+          const a = visible[i];
+          const b = visible[j];
+          const minDx = (a.w + b.w) / 2 + 10;
+          const minDy = (a.h + b.h) / 2 + 10;
+          const dx = a.x + a.w / 2 - (b.x + b.w / 2);
+          const dy = a.y + a.h / 2 - (b.y + b.h / 2);
 
           if (Math.abs(dx) < minDx && Math.abs(dy) < minDy) {
             const pushX = (minDx - Math.abs(dx)) * 0.08 * (dx >= 0 ? 1 : -1);
-            const pushY = (minDy - Math.abs(dy)) * 0.08 * (dy >= 0 ? 1 : -1);
-            a.x = Math.min(Math.max(8, a.x + pushX), Math.max(8, arenaW - a.w - 8));
-            b.x = Math.min(Math.max(8, b.x - pushX), Math.max(8, arenaW - b.w - 8));
-            a.y = Math.max(8, a.y + pushY);
-            b.y = Math.max(8, b.y - pushY);
+            a.x = Math.min(Math.max(10, a.x + pushX), Math.max(10, arenaW - a.w - 10));
+            b.x = Math.min(Math.max(10, b.x - pushX), Math.max(10, arenaW - b.w - 10));
           }
         }
       }
@@ -1569,111 +1716,78 @@
         b.el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0)`;
       }
 
-      // Update projectile with sub-stepping so fast shots never skip thin bubbles
-      if (bubbleSim.projectile) {
-        const p = bubbleSim.projectile;
-        const totalDist = Math.hypot(p.vx * dt, p.vy * dt);
-        const steps = Math.max(1, Math.ceil(totalDist / 8));
-        const subDt = dt / steps;
-        let hitBubble = null;
-
-        for (let s = 0; s < steps; s += 1) {
-          p.x += p.vx * subDt;
-          p.y += p.vy * subDt;
-
-          if (p.x - p.radius <= 0) {
-            p.x = p.radius;
-            p.vx = Math.abs(p.vx);
-          } else if (p.x + p.radius >= arenaW) {
-            p.x = arenaW - p.radius;
-            p.vx = -Math.abs(p.vx);
-          }
-
-          for (const b of active) {
-            const closestX = Math.max(b.x, Math.min(p.x, b.x + b.w));
-            const closestY = Math.max(b.y, Math.min(p.y, b.y + b.h));
-            const distSq = (p.x - closestX) ** 2 + (p.y - closestY) ** 2;
-            if (distSq <= p.radius ** 2) {
-              hitBubble = b;
-              break;
-            }
-          }
-
-          if (hitBubble || p.y + p.radius < 0) {
-            break;
-          }
+      // Handle bubbles that touched the bottom waterline
+      for (const b of missedThisFrame) {
+        b.popped = true;
+        if (b.el.parentNode) {
+          b.el.parentNode.removeChild(b.el);
         }
-
-        if (hitBubble) {
-          bubbleSim.projectile = null;
-          handleBubbleHit(hitBubble);
-        } else if (p.y + p.radius < 0) {
-          bubbleSim.projectile = null;
+        resolveBubbleFilled(b, true);
+        if (getCurrentQState().isGameOver) {
+          return;
         }
       }
 
-      // Draw aim line, descending arrows, and active projectile
+      // Update fast homing projectiles toward typed target bubbles
+      const remainingProjectiles = [];
+      for (const p of bubbleSim.projectiles) {
+        const target = p.target;
+        const tx = target.x + target.w / 2;
+        const ty = target.y + target.h / 2;
+        const dx = tx - p.x;
+        const dy = ty - p.y;
+        const dist = Math.hypot(dx, dy);
+        const stepDist = p.speed * dt;
+
+        if (dist <= stepDist + 14 || target.popped) {
+          if (!target.popped) {
+            target.popped = true;
+            target.el.classList.add("bubble-node--pop");
+            setTimeout(() => {
+              if (target.el.parentNode) {
+                target.el.parentNode.removeChild(target.el);
+              }
+            }, 180);
+            resolveBubbleFilled(target, false);
+          }
+        } else {
+          p.x += (dx / dist) * stepDist;
+          p.y += (dy / dist) * stepDist;
+          remainingProjectiles.push(p);
+        }
+      }
+      bubbleSim.projectiles = remainingProjectiles;
+
+      // Draw subtle rain backdrop + firing beams on canvas
       const ctx = dom.bubbleFxCanvas.getContext("2d");
       if (ctx) {
         ctx.clearRect(0, 0, arenaW, arenaH);
 
-        // Subtle dashed aim trajectory
         ctx.save();
-        ctx.strokeStyle = "rgba(147, 197, 253, 0.35)";
-        ctx.lineWidth = 1.5;
-        ctx.setLineDash([6, 6]);
-        ctx.beginPath();
-        ctx.moveTo(cannonX, cannonY);
-
-        let rayX = cannonX;
-        let rayY = cannonY;
-        let rayDx = Math.cos(bubbleSim.aimAngle);
-        let rayDy = Math.sin(bubbleSim.aimAngle);
-        let remaining = Math.min(arenaH * 0.72, 420);
-
-        for (let bounce = 0; bounce < 2 && remaining > 0; bounce += 1) {
-          let tWall = Infinity;
-          if (rayDx > 0.0001) {
-            tWall = (arenaW - 9 - rayX) / rayDx;
-          } else if (rayDx < -0.0001) {
-            tWall = (9 - rayX) / rayDx;
+        ctx.lineWidth = 1;
+        for (const drop of bubbleSim.rainDrops) {
+          drop.y += drop.speed * dt;
+          if (drop.y > arenaH) {
+            drop.y = -drop.len;
+            drop.x = Math.random() * arenaW;
           }
-          const seg = Math.min(remaining, Math.max(0, tWall));
-          rayX += rayDx * seg;
-          rayY += rayDy * seg;
-          ctx.lineTo(rayX, rayY);
-          remaining -= seg;
-          rayDx = -rayDx;
-          if (rayY <= 0) break;
-        }
-        ctx.stroke();
-        ctx.restore();
-
-        // Downward arrow indicator beneath each bubble
-        ctx.save();
-        ctx.fillStyle = "rgba(148, 163, 184, 0.55)";
-        ctx.font = "600 13px sans-serif";
-        ctx.textAlign = "center";
-        for (const b of active) {
-          if (b.y + b.h + 18 < dangerY) {
-            ctx.fillText("↓", b.x + b.w / 2, b.y + b.h + 15);
-          }
-        }
-        ctx.restore();
-
-        // Active projectile orb
-        if (bubbleSim.projectile) {
-          const p = bubbleSim.projectile;
-          ctx.save();
-          const grad = ctx.createRadialGradient(p.x - 2, p.y - 2, 1, p.x, p.y, p.radius);
-          grad.addColorStop(0, "#ffffff");
-          grad.addColorStop(0.55, "#93c5fd");
-          grad.addColorStop(1, "#6366f1");
-          ctx.fillStyle = grad;
-          ctx.shadowColor = "rgba(129, 140, 248, 0.8)";
-          ctx.shadowBlur = 12;
+          ctx.strokeStyle = `rgba(148, 163, 184, ${drop.alpha})`;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.moveTo(drop.x, drop.y);
+          ctx.lineTo(drop.x, drop.y + drop.len);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        for (const p of bubbleSim.projectiles) {
+          ctx.save();
+          const grad = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, p.radius + 4);
+          grad.addColorStop(0, "#ffffff");
+          grad.addColorStop(0.5, "#38bdf8");
+          grad.addColorStop(1, "rgba(56, 189, 248, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius + 4, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
         }
@@ -1681,6 +1795,45 @@
     }
 
     bubbleSim.rafId = requestAnimationFrame(stepBubbleLoop);
+  }
+
+  function renderGameOverScreen(meta) {
+    const modeState = getActiveModeState();
+
+    const card = document.createElement("div");
+    card.className = "completion-screen";
+
+    const title = document.createElement("h2");
+    title.className = "completion-title completion-title--lose";
+    title.textContent = "Bạn đã thua!";
+
+    const stats = document.createElement("p");
+    stats.className = "completion-stats";
+    stats.textContent = `Bạn đã mất hết 5 mạng ở Câu ${meta.question.number}. Hãy chơi lại từ đầu!`;
+
+    const actions = document.createElement("div");
+    actions.className = "completion-actions";
+
+    const restartBtn = document.createElement("button");
+    restartBtn.type = "button";
+    restartBtn.className = "btn btn-primary";
+    restartBtn.textContent = "Chơi lại từ đầu";
+    restartBtn.addEventListener("click", () => {
+      cancelAutoAdvance();
+      stopBubbleArena();
+      modeState.questionStates[meta.question.id] = createEmptyQuestionState();
+      lastScrolledStepKey = null;
+      saveState();
+      render();
+    });
+
+    actions.appendChild(restartBtn);
+    card.appendChild(title);
+    card.appendChild(stats);
+    card.appendChild(actions);
+
+    dom.lyricsContainer.innerHTML = "";
+    dom.lyricsContainer.appendChild(card);
   }
 
   function renderBubbleStage() {
@@ -1696,22 +1849,23 @@
 
     const step = meta.steps[qState.currentStepIndex];
     const filledMap = qState.filledBlanks[step.id] || {};
-    const activeBlankKey = getActiveBlankKey(step, filledMap);
     const stepKey = `${meta.question.id}:${step.id}`;
 
-    renderBubbleSentenceBox(step, filledMap, activeBlankKey);
+    renderBubbleSentenceBox(step, filledMap);
 
     if (bubbleSim.stepKey !== stepKey) {
       stopBubbleArena();
       bubbleSim.stepKey = stepKey;
       bubbleSim.aimAngle = -Math.PI / 2;
       dom.bubbleCannon.style.transform = "rotate(0deg)";
+      dom.bubbleInput.value = "";
 
       requestAnimationFrame(() => {
         if (state.activeGame !== GAME_MODES.BUBBLE || bubbleSim.stepKey !== stepKey) return;
         spawnBubblesForStep(step, filledMap, qState);
         bubbleSim.lastTs = 0;
         bubbleSim.rafId = requestAnimationFrame(stepBubbleLoop);
+        dom.bubbleInput.focus();
       });
     }
   }
@@ -1733,16 +1887,25 @@
     renderHeader();
 
     const qState = getCurrentQState();
-    if (isBubble && !qState.isCompleted) {
+    if (isBubble && qState.isGameOver) {
+      stopBubbleArena();
+      dom.bubbleStage.hidden = true;
+      dom.lyricsContainer.hidden = false;
+      dom.wordBank.hidden = true;
+      dom.bubbleInputWrap.hidden = true;
+      renderGameOverScreen(getCurrentMeta());
+    } else if (isBubble && !qState.isCompleted) {
       dom.lyricsContainer.hidden = true;
       dom.bubbleStage.hidden = false;
       dom.wordBank.hidden = true;
+      dom.bubbleInputWrap.hidden = false;
       renderBubbleStage();
     } else {
       stopBubbleArena();
       dom.bubbleStage.hidden = true;
       dom.lyricsContainer.hidden = false;
       dom.wordBank.hidden = isBubble;
+      dom.bubbleInputWrap.hidden = true;
       renderLyrics();
     }
 
@@ -1764,14 +1927,20 @@
     dom.startBuilderBtn.addEventListener("click", () => enterGame(GAME_MODES.BUILDER));
     dom.startBubbleBtn.addEventListener("click", () => enterGame(GAME_MODES.BUBBLE));
 
-    dom.bubbleArena.addEventListener("pointermove", (event) => {
-      if (state.activeGame !== GAME_MODES.BUBBLE) return;
-      updateCannonAimFromClient(event.clientX, event.clientY);
-    });
+    dom.bubbleInput.addEventListener("input", handleBubbleInputChange);
+    dom.bubbleInput.addEventListener("compositionend", handleBubbleInputChange);
+    dom.bubbleInput.addEventListener("keydown", handleBubbleInputKeyDown);
 
-    dom.bubbleArena.addEventListener("pointerdown", (event) => {
+    document.addEventListener("keydown", (event) => {
       if (state.activeGame !== GAME_MODES.BUBBLE) return;
-      fireBubbleProjectile(event.clientX, event.clientY);
+      const qState = getCurrentQState();
+      if (!qState || qState.isCompleted || qState.isGameOver) return;
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      if (document.activeElement === dom.questionSelect) return;
+
+      if (document.activeElement !== dom.bubbleInput && event.key.length === 1) {
+        dom.bubbleInput.focus();
+      }
     });
 
     dom.backHomeBtn.addEventListener("click", () => {
@@ -1796,6 +1965,7 @@
       cancelAutoAdvance();
       const meta = getCurrentMeta();
       const qState = getCurrentQState();
+      if (qState.isGameOver) return;
 
       if (qState.isCompleted && meta.steps.length > 0) {
         qState.isCompleted = false;
@@ -1815,6 +1985,8 @@
       cancelAutoAdvance();
       const meta = getCurrentMeta();
       const qState = getCurrentQState();
+      if (qState.isGameOver) return;
+
       const step = meta.steps[qState.currentStepIndex];
       if (!step) return;
 
