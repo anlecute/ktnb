@@ -1650,10 +1650,14 @@
 
   function handleBubbleInputChange(event) {
     if (state.activeGame !== GAME_MODES.BUBBLE) return;
-    if (bubbleSim.suppressComposition) return;
+    if (bubbleSim.suppressComposition) {
+      dom.bubbleInput.value = "";
+      return;
+    }
     if (event && typeof event.isComposing === "boolean") {
       bubbleSim.isComposing = event.isComposing;
     }
+    if (bubbleSim.isComposing) return;
 
     const meta = getCurrentMeta();
     const qState = getCurrentQState();
@@ -1695,6 +1699,7 @@
 
   function handleBubbleInputKeyDown(event) {
     if (state.activeGame !== GAME_MODES.BUBBLE) return;
+    if (bubbleSim.isComposing || event.isComposing) return;
     if (bubbleSim.suppressComposition && event.key && event.key.length === 1) {
       bubbleSim.suppressComposition = false;
     }
