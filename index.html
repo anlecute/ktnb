@@ -35,7 +35,7 @@
         <section class="game-option">
           <div class="game-option-body">
             <h2 class="game-option-title">Game 3 — Bubble Shooter</h2>
-            <p class="game-option-desc">Bắn bong bóng chứa keyword để hoàn thành câu văn.</p>
+            <p class="game-option-desc">Gõ từ khóa trên bàn phím để bắn bong bóng đang rơi trước khi chạm đáy (5 mạng).</p>
           </div>
           <button id="start-bubble-btn" class="btn btn-primary" type="button">Bắt đầu</button>
         </section>
@@ -51,6 +51,7 @@
           <span id="game-mode-label" class="app-title">Keyword Completion</span>
         </div>
         <div class="header-controls">
+          <div id="bubble-lives" class="bubble-lives" hidden aria-label="Số mạng còn lại"></div>
           <label class="sr-only" for="question-select">Chọn đề bài</label>
           <select id="question-select" class="question-select" aria-label="Chọn đề bài"></select>
           <button id="reset-btn" class="btn btn-secondary btn-reset" type="button">Reset</button>
@@ -84,13 +85,24 @@
         <div class="bubble-danger-line" aria-hidden="true"></div>
         <div id="bubble-cannon-wrap" class="bubble-cannon-wrap" aria-hidden="true">
           <div id="bubble-cannon" class="bubble-cannon">▲</div>
-          <div class="bubble-cannon-label">SÚNG BẮN</div>
         </div>
       </div>
     </section>
 
     <footer id="study-footer" class="study-footer">
       <div id="word-bank" class="word-bank" aria-label="Word Bank"></div>
+      <div id="bubble-input-wrap" class="bubble-input-wrap" hidden>
+        <label class="sr-only" for="bubble-input">Gõ từ khóa để bắn bong bóng</label>
+        <input
+          id="bubble-input"
+          class="bubble-input"
+          type="text"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          placeholder="Gõ từ khóa tiếng Việt có dấu để bắn bong bóng..."
+        >
+      </div>
       <div class="nav-bar">
         <button id="prev-btn" class="btn btn-secondary" type="button">Previous</button>
         <span id="keyword-progress" class="keyword-progress">0/0</span>
