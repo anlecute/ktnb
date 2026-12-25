@@ -3,6 +3,7 @@
 
   const STORAGE_KEY = "studyGameState_v2";
   const AUTO_ADVANCE_DELAY_MS = 700;
+  const BUBBLE_REVIEW_SECONDS = 7;
   const BUBBLE_MAX_LIVES = 5;
   const GAME_MODES = {
     KEYWORD: "keywordCompletion",
@@ -43,6 +44,10 @@
     bubbleFxCanvas: document.getElementById("bubble-fx-canvas"),
     bubbleLayer: document.getElementById("bubble-layer"),
     bubbleCannon: document.getElementById("bubble-cannon"),
+    bubbleReviewOverlay: document.getElementById("bubble-review-overlay"),
+    bubbleReviewTimer: document.getElementById("bubble-review-timer"),
+    bubbleReviewBody: document.getElementById("bubble-review-body"),
+    bubbleReviewNextBtn: document.getElementById("bubble-review-next-btn"),
     studyFooter: document.getElementById("study-footer"),
     wordBank: document.getElementById("word-bank"),
     bubbleInputWrap: document.getElementById("bubble-input-wrap"),
@@ -83,7 +88,11 @@
     rainDrops: [],
     aimAngle: -Math.PI / 2,
     lastTs: 0,
-    lockedBubbleId: null
+    lockedBubbleId: null,
+    isComposing: false,
+    suppressComposition: false,
+    reviewIntervalId: null,
+    reviewAdvanceFn: null
   };
 
   let autoAdvanceTimer = null;
@@ -1269,7 +1278,111 @@
     return null;
   }
 
+  function closeBubbleReviewPopup() {
+    if (bubbleSim.reviewIntervalId !== null) {
+      clearInterval(bubbleSim.reviewIntervalId);
+      bubbleSim.reviewIntervalId = null;
+    }
+    bubbleSim.reviewAdvanceFn = null;
+    if (dom.bubbleReviewOverlay) {
+      dom.bubbleReviewOverlay.hidden = true;
+    }
+    if (dom.bubbleReviewBody) {
+      dom.bubbleReviewBody.innerHTML = "";
+    }
+  }
+
+  function showBubbleReviewPopup(step, filledMap, questionId, stepIndex) {
+    closeBubbleReviewPopup();
+    cancelAutoAdvance();
+    clearBubbleInputSafely();
+
+    if (step.sectionTitle) {
+      const h2 = document.createElement("h2");
+      h2.className = "bubble-context-title";
+      h2.textContent = step.sectionTitle;
+      dom.bubbleReviewBody.appendChild(h2);
+    }
+
+    if (step.subsectionTitle) {
+      const h3 = document.createElement("h3");
+      h3.className = "bubble-context-subtitle";
+      h3.textContent = step.subsectionTitle;
+      dom.bubbleReviewBody.appendChild(h3);
+    }
+
+    for (const sentence of step.sentences) {
+      const p = document.createElement("p");
+      p.className = "lyric-sentence lyric-sentence--current";
+
+      if (sentence.marker) {
+        const markerSpan = document.createElement("span");
+        markerSpan.className = "sentence-marker";
+        markerSpan.textContent = sentence.marker;
+        p.appendChild(markerSpan);
+      }
+
+      const parts = parseSentenceParts(sentence);
+      for (const part of parts) {
+        if (part.type === "text") {
+          p.appendChild(document.createTextNode(part.value));
+        } else {
+          const blankKey = `${sentence.id}::${part.placeholder}`;
+          const filled = filledMap[blankKey];
+          const span = document.createElement("span");
+          span.className = "blank-slot";
+          if (filled && filled.isCorrect) {
+            span.classList.add(filled.missed ? "blank-slot--missed" : "blank-slot--correct");
+            span.textContent = filled.answer;
+          } else {
+            span.classList.add("blank-slot--correct");
+            span.textContent = part.keyword.answer;
+          }
+          p.appendChild(span);
+        }
+      }
+
+      dom.bubbleReviewBody.appendChild(p);
+    }
+
+    let remaining = BUBBLE_REVIEW_SECONDS;
+    dom.bubbleReviewTimer.textContent = `${remaining}s`;
+    dom.bubbleReviewOverlay.hidden = false;
+
+    const advanceNow = () => {
+      closeBubbleReviewPopup();
+      if (state.activeGame !== GAME_MODES.BUBBLE) return;
+
+      const modeState = state[GAME_MODES.BUBBLE];
+      if (modeState.activeQuestionId !== questionId) return;
+
+      const meta = questionMetaByMode[GAME_MODES.BUBBLE].get(questionId);
+      const qState = modeState.questionStates[questionId];
+      if (!meta || !qState || qState.isGameOver || qState.currentStepIndex !== stepIndex) return;
+
+      if (stepIndex < meta.steps.length - 1) {
+        qState.currentStepIndex = stepIndex + 1;
+      } else {
+        qState.isCompleted = true;
+      }
+
+      saveState();
+      render();
+    };
+
+    bubbleSim.reviewAdvanceFn = advanceNow;
+    bubbleSim.reviewIntervalId = setInterval(() => {
+      remaining -= 1;
+      if (remaining <= 0) {
+        advanceNow();
+      } else {
+        dom.bubbleReviewTimer.textContent = `${remaining}s`;
+      }
+    }, 1000);
+  }
+
   function stopBubbleArena() {
+    closeBubbleReviewPopup();
     if (bubbleSim.rafId !== null) {
       cancelAnimationFrame(bubbleSim.rafId);
       bubbleSim.rafId = null;
@@ -1292,7 +1405,7 @@
     }
   }
 
-  function renderBubbleSentenceBox(step, filledMap) {
+  function renderBubbleSentenceBox(step, filledMap, activeBlankKey) {
     dom.bubbleSentenceBox.innerHTML = "";
 
     if (step.sectionTitle) {
@@ -1327,6 +1440,7 @@
         } else {
           const blankKey = `${sentence.id}::${part.placeholder}`;
           const filled = filledMap[blankKey];
+          const isActive = blankKey === activeBlankKey;
 
           const span = document.createElement("span");
           span.className = "blank-slot";
@@ -1335,6 +1449,9 @@
             span.textContent = filled.answer;
           } else {
             span.textContent = "_______";
+            if (isActive) {
+              span.classList.add("blank-slot--active");
+            }
           }
           p.appendChild(span);
         }
@@ -1344,8 +1461,14 @@
     }
   }
 
-  function renderBubbleTextHighlight(bubble, typedRaw) {
-    const label = bubble.keyword.answer;
+  function renderBubbleTextHighlight(bubble, typedRaw, allowHighlight) {
+    const label = bubble.keyword.answer.normalize("NFC");
+    if (!allowHighlight) {
+      bubble.el.classList.remove("bubble-node--locked");
+      bubble.el.textContent = label;
+      return false;
+    }
+
     const strictTyped = normalizeStrictVietnamese(typedRaw);
     const strictTarget = normalizeStrictVietnamese(label);
     const strippedTyped = stripVietnameseMarks(typedRaw);
@@ -1357,7 +1480,6 @@
     bubble.el.classList.toggle("bubble-node--locked", isStrictPrefix || isLoosePrefix);
 
     if (isStrictPrefix) {
-      const trimmedLower = label.trim().toLowerCase();
       let matchLen = 0;
       let typedIdx = 0;
       const normalizedChars = strictTyped.replace(/\s+/g, " ");
@@ -1373,7 +1495,7 @@
         } else if (ch === normalizedChars[typedIdx]) {
           matchLen = i + 1;
           typedIdx += 1;
-        } else if (trimmedLower) {
+        } else {
           break;
         }
       }
@@ -1393,6 +1515,30 @@
     }
 
     return isStrictPrefix || isLoosePrefix;
+  }
+
+  function clearBubbleInputSafely() {
+    bubbleSim.suppressComposition = true;
+    const wasFocused = document.activeElement === dom.bubbleInput;
+    if (wasFocused && bubbleSim.isComposing) {
+      dom.bubbleInput.blur();
+    }
+    dom.bubbleInput.value = "";
+    bubbleSim.isComposing = false;
+    if (wasFocused) {
+      dom.bubbleInput.focus();
+    }
+    requestAnimationFrame(() => {
+      if (bubbleSim.suppressComposition) {
+        dom.bubbleInput.value = "";
+      }
+    });
+    setTimeout(() => {
+      if (bubbleSim.suppressComposition) {
+        dom.bubbleInput.value = "";
+        bubbleSim.suppressComposition = false;
+      }
+    }, 35);
   }
 
   function updateCannonAngleToBubble(bubble) {
@@ -1425,7 +1571,10 @@
     if (!step) return;
 
     const filledMap = qState.filledBlanks[step.id] || {};
-    const targetBlank = findFirstUnfilledMatchingBlank(step, filledMap, bubble.keyword.answer);
+    const targetBlank =
+      bubble.blankKey && !filledMap[bubble.blankKey]
+        ? step.blanks.find((b) => b.key === bubble.blankKey)
+        : findFirstUnfilledMatchingBlank(step, filledMap, bubble.keyword.answer);
     if (!targetBlank) return;
 
     qState.filledBlanks[step.id] = {
@@ -1459,11 +1608,11 @@
 
     saveState();
     renderHeader();
-    renderBubbleSentenceBox(step, updatedFilled);
+    renderBubbleSentenceBox(step, updatedFilled, getActiveBlankKey(step, updatedFilled));
     renderFooter();
 
     if (allDone) {
-      scheduleAutoAdvance(GAME_MODES.BUBBLE, meta.question.id, qState.currentStepIndex);
+      showBubbleReviewPopup(step, updatedFilled, meta.question.id, qState.currentStepIndex);
     }
   }
 
@@ -1486,51 +1635,72 @@
     });
   }
 
-  function handleBubbleInputChange() {
+  function getActiveBubbleTarget(step, filledMap, activeBubbles) {
+    const activeBlankKey = getActiveBlankKey(step, filledMap);
+    if (!activeBlankKey) return null;
+
+    const byBlankKey = activeBubbles.find((b) => b.blankKey === activeBlankKey);
+    if (byBlankKey) return byBlankKey;
+
+    const activeBlank = step.blanks.find((b) => b.key === activeBlankKey);
+    if (!activeBlank) return null;
+
+    return activeBubbles.find((b) => b.keyword.answer === activeBlank.keyword.answer) || null;
+  }
+
+  function handleBubbleInputChange(event) {
     if (state.activeGame !== GAME_MODES.BUBBLE) return;
+    if (bubbleSim.suppressComposition) return;
+    if (event && typeof event.isComposing === "boolean") {
+      bubbleSim.isComposing = event.isComposing;
+    }
+
+    const meta = getCurrentMeta();
     const qState = getCurrentQState();
     if (!qState || qState.isCompleted || qState.isGameOver) return;
 
+    const step = meta.steps[qState.currentStepIndex];
+    if (!step) return;
+
+    const filledMap = qState.filledBlanks[step.id] || {};
     const typedRaw = dom.bubbleInput.value;
     const strictTyped = normalizeStrictVietnamese(typedRaw);
     const active = bubbleSim.bubbles.filter((b) => !b.popped && !b.targeted);
-    const visibleActive = active.filter((b) => b.y + b.h > 0);
+    const targetBubble = getActiveBubbleTarget(step, filledMap, active);
 
-    // Find exact strict Vietnamese match among visible bubbles (prefer lowest bubble first)
-    if (strictTyped.length > 0) {
-      const exactMatches = visibleActive
-        .filter((b) => normalizeStrictVietnamese(b.keyword.answer) === strictTyped)
-        .sort((a, b) => b.y - a.y);
-
-      if (exactMatches.length > 0) {
-        const target = exactMatches[0];
-        dom.bubbleInput.value = "";
-        for (const b of active) {
-          if (b !== target) renderBubbleTextHighlight(b, "");
-        }
-        fireShotAtBubble(target);
-        return;
+    // Strictly enforce order: only the bubble for the active blank can be locked & shot
+    if (
+      targetBubble &&
+      targetBubble.y + targetBubble.h > 0 &&
+      strictTyped.length > 0 &&
+      normalizeStrictVietnamese(targetBubble.keyword.answer) === strictTyped
+    ) {
+      clearBubbleInputSafely();
+      for (const b of active) {
+        if (b !== targetBubble) renderBubbleTextHighlight(b, "", false);
       }
+      fireShotAtBubble(targetBubble);
+      return;
     }
 
-    // Highlight matching prefix & rotate cannon toward lowest locked visible bubble
-    const lockedList = [];
     for (const b of active) {
-      const isMatch = b.y + b.h > 0 && renderBubbleTextHighlight(b, typedRaw);
-      if (isMatch) lockedList.push(b);
+      const allow = b === targetBubble && b.y + b.h > 0;
+      renderBubbleTextHighlight(b, typedRaw, allow);
     }
 
-    if (lockedList.length > 0) {
-      lockedList.sort((a, b) => b.y - a.y);
-      updateCannonAngleToBubble(lockedList[0]);
+    if (targetBubble && targetBubble.y + targetBubble.h > 0) {
+      updateCannonAngleToBubble(targetBubble);
     }
   }
 
   function handleBubbleInputKeyDown(event) {
     if (state.activeGame !== GAME_MODES.BUBBLE) return;
+    if (bubbleSim.suppressComposition && event.key && event.key.length === 1) {
+      bubbleSim.suppressComposition = false;
+    }
 
     if (event.key === "Escape") {
-      dom.bubbleInput.value = "";
+      clearBubbleInputSafely();
       handleBubbleInputChange();
       return;
     }
@@ -1540,34 +1710,38 @@
       const typed = normalizeStrictVietnamese(dom.bubbleInput.value);
       if (!typed) return;
 
-      const visibleActive = bubbleSim.bubbles.filter((b) => !b.popped && !b.targeted && b.y + b.h > 0);
-      const exact = visibleActive.find((b) => normalizeStrictVietnamese(b.keyword.answer) === typed);
+      const meta = getCurrentMeta();
+      const qState = getCurrentQState();
+      const step = meta.steps[qState.currentStepIndex];
+      const filledMap = (step && qState.filledBlanks[step.id]) || {};
+      const active = bubbleSim.bubbles.filter((b) => !b.popped && !b.targeted);
+      const targetBubble = step ? getActiveBubbleTarget(step, filledMap, active) : null;
 
-      if (exact) {
+      if (
+        targetBubble &&
+        targetBubble.y + targetBubble.h > 0 &&
+        normalizeStrictVietnamese(targetBubble.keyword.answer) === typed
+      ) {
         handleBubbleInputChange();
       } else {
         playSadTrombone();
         dom.bubbleInput.classList.add("bubble-input--wrong");
         setTimeout(() => dom.bubbleInput.classList.remove("bubble-input--wrong"), 400);
-        dom.bubbleInput.value = "";
+        clearBubbleInputSafely();
         handleBubbleInputChange();
       }
     }
   }
 
-  function spawnBubblesForStep(step, filledMap, qState) {
+  function spawnBubblesForStep(step, filledMap) {
     dom.bubbleLayer.innerHTML = "";
     bubbleSim.bubbles = [];
     bubbleSim.projectiles = [];
 
-    const usedIds = new Set(Object.values(filledMap).map((entry) => entry.keywordId));
-    const orderedIds = ensureWordBankOrder(qState, step, step.keywords);
-    const keywordById = new Map(step.keywords.map((k) => [k.id, k]));
-    const pendingKeywords = orderedIds
-      .map((id) => keywordById.get(id))
-      .filter((kw) => kw && !usedIds.has(kw.id));
+    // Spawn remaining blanks strictly in sentence blank order (left-to-right)
+    const pendingBlanks = step.blanks.filter((blank) => !filledMap[blank.key]);
 
-    if (pendingKeywords.length === 0) {
+    if (pendingBlanks.length === 0) {
       const doneMsg = document.createElement("div");
       doneMsg.className = "bubble-arena-empty";
       doneMsg.textContent = "Đã hoàn thành câu này.";
@@ -1590,11 +1764,12 @@
       });
     }
 
-    pendingKeywords.forEach((kw, idx) => {
+    pendingBlanks.forEach((blank, idx) => {
+      const kw = blank.keyword;
       const palette = shuffledPalettes[idx % shuffledPalettes.length];
       const el = document.createElement("div");
       el.className = "bubble-node";
-      el.textContent = kw.answer;
+      el.textContent = kw.answer.normalize("NFC");
       el.style.setProperty("--bubble-tint", palette.tint);
       el.style.setProperty("--bubble-deep", palette.deep);
       el.style.setProperty("--bubble-border", palette.border);
@@ -1609,13 +1784,14 @@
       const maxX = Math.max(12, arenaW - w - 12);
       const x = Math.min(maxX, Math.max(12, arenaW * laneRatio - w / 2 + jitter));
 
-      // Stagger entries smoothly from top so bubbles never crowd each other
+      // Stagger entries smoothly in exact blank order so blank 1 falls first, then blank 2, ...
       const y = 12 - idx * 84;
       const fallSpeed = kw.answer.length > 16 ? 15 : 19;
 
       el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
 
       bubbleSim.bubbles.push({
+        blankKey: blank.key,
         keyword: kw,
         el,
         x,
@@ -1849,20 +2025,21 @@
 
     const step = meta.steps[qState.currentStepIndex];
     const filledMap = qState.filledBlanks[step.id] || {};
+    const activeBlankKey = getActiveBlankKey(step, filledMap);
     const stepKey = `${meta.question.id}:${step.id}`;
 
-    renderBubbleSentenceBox(step, filledMap);
+    renderBubbleSentenceBox(step, filledMap, activeBlankKey);
 
     if (bubbleSim.stepKey !== stepKey) {
       stopBubbleArena();
       bubbleSim.stepKey = stepKey;
       bubbleSim.aimAngle = -Math.PI / 2;
       dom.bubbleCannon.style.transform = "rotate(0deg)";
-      dom.bubbleInput.value = "";
+      clearBubbleInputSafely();
 
       requestAnimationFrame(() => {
         if (state.activeGame !== GAME_MODES.BUBBLE || bubbleSim.stepKey !== stepKey) return;
-        spawnBubblesForStep(step, filledMap, qState);
+        spawnBubblesForStep(step, filledMap);
         bubbleSim.lastTs = 0;
         bubbleSim.rafId = requestAnimationFrame(stepBubbleLoop);
         dom.bubbleInput.focus();
@@ -1927,8 +2104,19 @@
     dom.startBuilderBtn.addEventListener("click", () => enterGame(GAME_MODES.BUILDER));
     dom.startBubbleBtn.addEventListener("click", () => enterGame(GAME_MODES.BUBBLE));
 
+    dom.bubbleInput.addEventListener("compositionstart", () => {
+      bubbleSim.isComposing = true;
+    });
+    dom.bubbleInput.addEventListener("compositionend", () => {
+      bubbleSim.isComposing = false;
+      if (bubbleSim.suppressComposition) {
+        dom.bubbleInput.value = "";
+        bubbleSim.suppressComposition = false;
+        return;
+      }
+      handleBubbleInputChange();
+    });
     dom.bubbleInput.addEventListener("input", handleBubbleInputChange);
-    dom.bubbleInput.addEventListener("compositionend", handleBubbleInputChange);
     dom.bubbleInput.addEventListener("keydown", handleBubbleInputKeyDown);
 
     document.addEventListener("keydown", (event) => {
@@ -1940,6 +2128,12 @@
 
       if (document.activeElement !== dom.bubbleInput && event.key.length === 1) {
         dom.bubbleInput.focus();
+      }
+    });
+
+    dom.bubbleReviewNextBtn.addEventListener("click", () => {
+      if (bubbleSim.reviewAdvanceFn) {
+        bubbleSim.reviewAdvanceFn();
       }
     });
 
