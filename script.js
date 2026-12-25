@@ -5,13 +5,26 @@
   const AUTO_ADVANCE_DELAY_MS = 700;
   const GAME_MODES = {
     KEYWORD: "keywordCompletion",
-    BUILDER: "sentenceBuilder"
+    BUILDER: "sentenceBuilder",
+    BUBBLE: "bubbleShooter"
   };
+
+  const BUBBLE_PALETTES = [
+    { tint: "rgba(56, 189, 248, 0.45)", deep: "rgba(2, 132, 199, 0.70)", border: "rgba(125, 211, 252, 0.85)", glow: "rgba(56, 189, 248, 0.30)" },
+    { tint: "rgba(59, 130, 246, 0.45)", deep: "rgba(29, 78, 216, 0.70)", border: "rgba(147, 197, 253, 0.85)", glow: "rgba(59, 130, 246, 0.30)" },
+    { tint: "rgba(99, 102, 241, 0.45)", deep: "rgba(67, 56, 202, 0.70)", border: "rgba(165, 180, 252, 0.85)", glow: "rgba(99, 102, 241, 0.30)" },
+    { tint: "rgba(139, 92, 246, 0.45)", deep: "rgba(109, 40, 217, 0.70)", border: "rgba(196, 181, 253, 0.85)", glow: "rgba(139, 92, 246, 0.30)" },
+    { tint: "rgba(168, 85, 247, 0.45)", deep: "rgba(126, 34, 206, 0.70)", border: "rgba(216, 180, 254, 0.85)", glow: "rgba(168, 85, 247, 0.30)" },
+    { tint: "rgba(129, 140, 248, 0.45)", deep: "rgba(79, 70, 229, 0.70)", border: "rgba(199, 210, 254, 0.85)", glow: "rgba(129, 140, 248, 0.30)" },
+    { tint: "rgba(34, 211, 238, 0.42)", deep: "rgba(8, 145, 178, 0.68)", border: "rgba(103, 232, 249, 0.85)", glow: "rgba(34, 211, 238, 0.28)" },
+    { tint: "rgba(192, 132, 252, 0.42)", deep: "rgba(147, 51, 234, 0.68)", border: "rgba(233, 213, 255, 0.85)", glow: "rgba(192, 132, 252, 0.28)" }
+  ];
 
   const dom = {
     homeScreen: document.getElementById("home-screen"),
     startKeywordBtn: document.getElementById("start-keyword-btn"),
     startBuilderBtn: document.getElementById("start-builder-btn"),
+    startBubbleBtn: document.getElementById("start-bubble-btn"),
     appShell: document.getElementById("app-shell"),
     backHomeBtn: document.getElementById("back-home-btn"),
     gameModeLabel: document.getElementById("game-mode-label"),
@@ -22,6 +35,12 @@
     progressPercent: document.getElementById("progress-percent"),
     questionPrompt: document.getElementById("question-prompt"),
     lyricsContainer: document.getElementById("lyrics-container"),
+    bubbleStage: document.getElementById("bubble-stage"),
+    bubbleSentenceBox: document.getElementById("bubble-sentence-box"),
+    bubbleArena: document.getElementById("bubble-arena"),
+    bubbleFxCanvas: document.getElementById("bubble-fx-canvas"),
+    bubbleLayer: document.getElementById("bubble-layer"),
+    bubbleCannon: document.getElementById("bubble-cannon"),
     studyFooter: document.getElementById("study-footer"),
     wordBank: document.getElementById("word-bank"),
     prevBtn: document.getElementById("prev-btn"),
@@ -32,7 +51,8 @@
   let appData = null;
   const questionMetaByMode = {
     [GAME_MODES.KEYWORD]: new Map(),
-    [GAME_MODES.BUILDER]: new Map()
+    [GAME_MODES.BUILDER]: new Map(),
+    [GAME_MODES.BUBBLE]: new Map()
   };
 
   let state = {
@@ -44,7 +64,22 @@
     [GAME_MODES.BUILDER]: {
       activeQuestionId: null,
       questionStates: {}
+    },
+    [GAME_MODES.BUBBLE]: {
+      activeQuestionId: null,
+      questionStates: {}
     }
+  };
+
+  const bubbleSim = {
+    rafId: null,
+    stepKey: null,
+    bubbles: [],
+    projectile: null,
+    aimAngle: -Math.PI / 2,
+    lastTs: 0,
+    flashBlankKey: null,
+    flashTimer: null
   };
 
   let autoAdvanceTimer = null;
@@ -198,7 +233,7 @@
 
   /* ---------------- Step Collection ---------------- */
 
-  function createKeywordStep(sentences) {
+  function createKeywordStep(sentences, context) {
     const blanks = [];
     const keywords = [];
 
@@ -223,14 +258,16 @@
       id: sentences.map((s) => s.id).join("+"),
       sentences,
       blanks,
-      keywords
+      keywords,
+      sectionTitle: context ? context.sectionTitle : "",
+      subsectionTitle: context ? context.subsectionTitle : ""
     };
   }
 
   function collectKeywordSteps(sections) {
     const steps = [];
 
-    function walk(items) {
+    function walk(items, context) {
       if (!Array.isArray(items)) return;
 
       const localSteps = [];
@@ -240,12 +277,12 @@
         if (singleKwBuffer.length === 0) return;
         if (singleKwBuffer.length === 1 && localSteps.length > 0) {
           const prev = localSteps[localSteps.length - 1];
-          localSteps[localSteps.length - 1] = createKeywordStep([
-            ...prev.sentences,
-            ...singleKwBuffer
-          ]);
+          localSteps[localSteps.length - 1] = createKeywordStep(
+            [...prev.sentences, ...singleKwBuffer],
+            context
+          );
         } else {
-          localSteps.push(createKeywordStep(singleKwBuffer));
+          localSteps.push(createKeywordStep(singleKwBuffer, context));
         }
         singleKwBuffer = [];
       };
@@ -257,11 +294,11 @@
           if (item.keywords.length === 1) {
             singleKwBuffer.push(item);
           } else if (singleKwBuffer.length === 1) {
-            localSteps.push(createKeywordStep([...singleKwBuffer, item]));
+            localSteps.push(createKeywordStep([...singleKwBuffer, item], context));
             singleKwBuffer = [];
           } else {
             flushBuffer();
-            localSteps.push(createKeywordStep([item]));
+            localSteps.push(createKeywordStep([item], context));
           }
         } else {
           flushBuffer();
@@ -271,7 +308,11 @@
           localSteps.length = 0;
 
           if (Array.isArray(item.items)) {
-            walk(item.items);
+            const nextContext =
+              item.type === "subsection"
+                ? { ...context, subsectionTitle: item.title || context.subsectionTitle }
+                : context;
+            walk(item.items, nextContext);
           }
         }
       }
@@ -285,7 +326,7 @@
     if (Array.isArray(sections)) {
       for (const section of sections) {
         if (section && Array.isArray(section.items)) {
-          walk(section.items);
+          walk(section.items, { sectionTitle: section.title || "", subsectionTitle: "" });
         }
       }
     }
@@ -361,7 +402,11 @@
       }
     }
 
-    if (mode === GAME_MODES.KEYWORD && rawQState.filledBlanks && typeof rawQState.filledBlanks === "object") {
+    if (
+      (mode === GAME_MODES.KEYWORD || mode === GAME_MODES.BUBBLE) &&
+      rawQState.filledBlanks &&
+      typeof rawQState.filledBlanks === "object"
+    ) {
       for (const [stId, blankMap] of Object.entries(rawQState.filledBlanks)) {
         const step = stepById.get(stId);
         if (!step || !blankMap || typeof blankMap !== "object") continue;
@@ -419,7 +464,7 @@
         const step = stepById.get(stId);
         if (!step || !Array.isArray(order)) continue;
 
-        const items = mode === GAME_MODES.KEYWORD ? step.keywords : step.phrases;
+        const items = mode === GAME_MODES.BUILDER ? step.phrases : step.keywords;
         const expectedIds = new Set(items.map((it) => it.id));
         if (
           order.length === expectedIds.size &&
@@ -485,14 +530,18 @@
     }
 
     const activeGame =
-      parsed && (parsed.activeGame === GAME_MODES.KEYWORD || parsed.activeGame === GAME_MODES.BUILDER)
+      parsed &&
+      (parsed.activeGame === GAME_MODES.KEYWORD ||
+        parsed.activeGame === GAME_MODES.BUILDER ||
+        parsed.activeGame === GAME_MODES.BUBBLE)
         ? parsed.activeGame
         : null;
 
     state = {
       activeGame,
       [GAME_MODES.KEYWORD]: sanitizeModeState(parsed && parsed[GAME_MODES.KEYWORD], GAME_MODES.KEYWORD),
-      [GAME_MODES.BUILDER]: sanitizeModeState(parsed && parsed[GAME_MODES.BUILDER], GAME_MODES.BUILDER)
+      [GAME_MODES.BUILDER]: sanitizeModeState(parsed && parsed[GAME_MODES.BUILDER], GAME_MODES.BUILDER),
+      [GAME_MODES.BUBBLE]: sanitizeModeState(parsed && parsed[GAME_MODES.BUBBLE], GAME_MODES.BUBBLE)
     };
 
     saveState();
