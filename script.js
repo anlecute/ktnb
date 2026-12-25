@@ -233,12 +233,21 @@
     function walk(items) {
       if (!Array.isArray(items)) return;
 
+      const localSteps = [];
       let singleKwBuffer = [];
+
       const flushBuffer = () => {
-        if (singleKwBuffer.length > 0) {
-          steps.push(createKeywordStep(singleKwBuffer));
-          singleKwBuffer = [];
+        if (singleKwBuffer.length === 0) return;
+        if (singleKwBuffer.length === 1 && localSteps.length > 0) {
+          const prev = localSteps[localSteps.length - 1];
+          localSteps[localSteps.length - 1] = createKeywordStep([
+            ...prev.sentences,
+            ...singleKwBuffer
+          ]);
+        } else {
+          localSteps.push(createKeywordStep(singleKwBuffer));
         }
+        singleKwBuffer = [];
       };
 
       for (const item of items) {
@@ -247,12 +256,20 @@
         if (isInteractiveSentence(item)) {
           if (item.keywords.length === 1) {
             singleKwBuffer.push(item);
+          } else if (singleKwBuffer.length === 1) {
+            localSteps.push(createKeywordStep([...singleKwBuffer, item]));
+            singleKwBuffer = [];
           } else {
             flushBuffer();
-            steps.push(createKeywordStep([item]));
+            localSteps.push(createKeywordStep([item]));
           }
         } else {
           flushBuffer();
+          for (const st of localSteps) {
+            steps.push(st);
+          }
+          localSteps.length = 0;
+
           if (Array.isArray(item.items)) {
             walk(item.items);
           }
@@ -260,6 +277,9 @@
       }
 
       flushBuffer();
+      for (const st of localSteps) {
+        steps.push(st);
+      }
     }
 
     if (Array.isArray(sections)) {
