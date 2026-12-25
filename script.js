@@ -50,6 +50,19 @@
   let autoAdvanceTimer = null;
   let lastScrolledStepKey = null;
 
+  const sadTromboneAudio = new Audio(encodeURI("./Sad Trombone - Sound Effect (HD).mp3"));
+  sadTromboneAudio.preload = "auto";
+
+  function playSadTrombone() {
+    try {
+      sadTromboneAudio.pause();
+      sadTromboneAudio.currentTime = 0;
+      sadTromboneAudio.play().catch(() => {});
+    } catch (_err) {
+      // Ignore audio playback errors safely.
+    }
+  }
+
   function cancelAutoAdvance() {
     if (autoAdvanceTimer !== null) {
       clearTimeout(autoAdvanceTimer);
@@ -556,6 +569,9 @@
     if (!clickedKeyword || !targetBlank) return;
 
     const isCorrect = clickedKeyword.answer === targetBlank.keyword.answer;
+    if (!isCorrect) {
+      playSadTrombone();
+    }
 
     qState.filledBlanks[step.id] = {
       ...filledMap,
@@ -626,6 +642,9 @@
     if (!clickedPhrase || !expectedPhrase) return;
 
     const isCorrect = clickedPhrase.text === expectedPhrase.text;
+    if (!isCorrect) {
+      playSadTrombone();
+    }
     const nextList = [
       ...placedList,
       {
