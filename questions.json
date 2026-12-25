@@ -1,0 +1,4254 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "Câu hỏi ôn tập kiểm tra cuối kỳ",
+  "language": "vi",
+  "settings": {
+    "gameType": "keyword-completion",
+    "interaction": "click-to-fill",
+    "shuffleKeywords": true,
+    "useDistractors": false,
+    "instantFeedback": true,
+    "autoAdvance": true
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "number": 1,
+      "question": "Những đặc tính lớn của quá trình phát triển thần kỳ của Nhật Bản (1955-1973): Anh/chị trình bày thành tựu, nguyên nhân (nhân tố con người), hạn chế và kết quả đạt được trong giai đoạn này?. (slide 3)",
+      "references": {
+        "slides": [
+          3
+        ],
+        "chapters": []
+      },
+      "sections": [
+        {
+          "id": "q01-sec01",
+          "title": "a. Thành tựu.",
+          "items": [
+            {
+              "type": "sentence",
+              "id": "q01-s001",
+              "originalText": "Khoảng 20 năm sau chiến tranh giai đoạn (1955-1973), nền kinh tế Nhật Bản phát triển rất nhanh -> giai đoạn phát triển “thần kỳ”.",
+              "text": "Khoảng {{blank1}} sau chiến tranh giai đoạn ({{blank2}}), nền kinh tế Nhật Bản {{blank3}} -> giai đoạn {{blank4}}.",
+              "keywords": [
+                {
+                  "id": "q01-s001-k01",
+                  "placeholder": "blank1",
+                  "answer": "20 năm",
+                  "order": 1
+                },
+                {
+                  "id": "q01-s001-k02",
+                  "placeholder": "blank2",
+                  "answer": "1955-1973",
+                  "order": 2
+                },
+                {
+                  "id": "q01-s001-k03",
+                  "placeholder": "blank3",
+                  "answer": "phát triển rất nhanh",
+                  "order": 3
+                },
+                {
+                  "id": "q01-s001-k04",
+                  "placeholder": "blank4",
+                  "answer": "phát triển “thần kỳ”",
+                  "order": 4
+                }
+              ]
+            },
+            {
+              "type": "sentence",
+              "id": "q01-s002",
+              "originalText": "Một số ngành công nghiệp then chốt đã tăng lên rất nhanh:",
+              "text": "Một số {{blank1}} đã {{blank2}}:",
+              "keywords": [
+                {
+                  "id": "q01-s002-k01",
+                  "placeholder": "blank1",
+                  "answer": "ngành công nghiệp then chốt",
+                  "order": 1
+                },
+                {
+                  "id": "q01-s002-k02",
+                  "placeholder": "blank2",
+                  "answer": "tăng lên rất nhanh",
+                  "order": 2
+                }
+              ]
+            },
+            {
+              "type": "sentence",
+              "id": "q01-s003",
+              "originalText": "Công nghiệp ô tô",
+              "text": "Công nghiệp {{blank1}}",
+              "keywords": [
+                {
+                  "id": "q01-s003-k01",
+                  "placeholder": "blank1",
+                  "answer": "ô tô",
+                  "order": 1
+                }
+              ],
+              "marker": "+"
+            },
+            {
+              "type": "sentence",
+              "id": "q01-s004",
+              "originalText": "Công nghiệp đóng tàu",
+              "text": "Công nghiệp {{blank1}}",
+              "keywords": [
+                {
+                  "id": "q01-s004-k01",
+                  "placeholder": "blank1",
+                  "answer": "đóng tàu",
+                  "order": 1
+                }
+              ],
+              "marker": "+"
+            },
+            {
+              "type": "sentence",
+              "id": "q01-s005",
+              "originalText": "Giao thông vận tải",
+              "text": "{{blank1}}",
+              "keywords": [
+                {
+                  "id": "q01-s005-k01",
+                  "placeholder": "blank1",
+                  "answer": "Giao thông vận tải",
+                  "order": 1
+                }
+              ],
+              "marker": "+"
+            },
+            {
+              "type": "sentence",
+              "id": "q01-s006",
+              "originalText": "Ngoại thương",
+              "text": "{{blank1}}",
+              "keywords": [
+                {
+                  "id": "q01-s006-k01",
+                  "placeholder": "blank1",
+                  "answer": "Ngoại thương",
+                  "order": 1
+                }
+              ],
+              "marker": "+"
+            },
+            {
+              "type": "sentence",
+              "id": "q01-s007",
+              "originalText": "Nông nghiệp tỷ trọng trong tổng sản phẩm quốc dân giảm, nhưng sản lượng và năng suất lao động lại tăng nhanh.",
+              "text": "Nông nghiệp {{blank1}} trong tổng sản phẩm quốc dân giảm, nhưng {{blank2}} và {{blank3}} lại tăng nhanh.",
+              "keywords": [
+                {
+                  "id": "q01-s007-k01",
+                  "placeholder": "blank1",
+                  "answer": "tỷ trọng",
+                  "order": 1
+                },
+                {
+                  "id": "q01-s007-k02",
+                  "placeholder": "blank2",
+                  "answer": "sản lượng",
+                  "order": 2
+                },
+                {
+                  "id": "q01-s007-k03",
+                  "placeholder": "blank3",
+                  "answer": "năng suất lao động",
+                  "order": 3
+                }
+              ],
+              "marker": "+"
+            },
+            {
+              "type": "sentence",
+              "id": "q01-s008",
+              "originalText": "Tình trạng thất nghiệp giảm, người lao động có việc làm tăng lên",
+              "text": "Tình trạng {{blank1}} giảm, {{blank2}} tăng lên",
+              "keywords": [
+                {
+                  "id": "q01-s008-k01",
+                  "placeholder": "blank1",
+                  "answer": "thất nghiệp",
+                  "order": 1
+                },
+                {
+                  "id": "q01-s008-k02",
+                  "placeholder": "blank2",
+                  "answer": "người lao động có việc làm",
+                  "order": 2
+                }
+              ],
+              "marker": "++"
+            },
+            {
+              "type": "sentence",
+              "id": "q01-s009",
+              "originalText": "Mức tiêu dùng ngày càng tăng, cơ cấu bữa ăn đã thay đổi",
+              "text": "{{blank1}} ngày càng tăng, {{blank2}} đã thay đổi",
+              "keywords": [
+                {
+                  "id": "q01-s009-k01",
+                  "placeholder": "blank1",
+                  "answer": "Mức tiêu dùng",
+                  "order": 1
+                },
+                {
+                  "id": "q01-s009-k02",
+                  "placeholder": "blank2",
+                  "answer": "cơ cấu bữa ăn",
+                  "order": 2
+                }
+              ],
+              "marker": "++"
+            },
+            {
+              "type": "sentence",
+              "id": "q01-s010",
+              "originalText": "Thời gian tăng trưởng nhanh, số lượng nhà ở tăng lên và giá đất tăng theo",
+              "text": "Thời gian tăng trưởng nhanh, {{blank1}} tăng lên và {{blank2}} tăng theo",
+              "keywords": [
+                {
+                  "id": "q01-s010-k01",
+                  "placeholder": "blank1",
+                  "answer": "số lượng nhà ở",
+                  "order": 1
+                },
+                {
+                  "id": "q01-s010-k02",
+                  "placeholder": "blank2",
+                  "answer": "giá đất",
+                  "order": 2
+                }
+              ],
+              "marker": "++"
+            },
+            {
+              "type": "sentence",
+              "id": "q01-s011",
+              "originalText": "Thời kỳ tăng trưởng thần kỳ của Nhật Bản làm thay đổi nước Nhật",
+              "text": "Thời kỳ {{blank1}} của Nhật Bản làm {{blank2}}",
+              "keywords": [
+                {
+                  "id": "q01-s011-k01",
+                  "placeholder": "blank1",
+                  "answer": "tăng trưởng thần kỳ",
+                  "order": 1
+                },
+                {
+                  "id": "q01-s011-k02",
+                  "placeholder": "blank2",
+                  "answer": "thay đổi nước Nhật",
+                  "order": 2
+                }
+              ],
+              "marker": "++"
+            },
+            {
+              "type": "sentence",
+              "id": "q01-s012",
+              "originalText": "=> Từ một nước thiệt hại trong chiến tranh, Nhật Bản đã lấy lại uy tín và trở thành một cường quốc thế giới.",
+              "text": "=> Từ một nước {{blank1}}, Nhật Bản đã {{blank2}} và trở thành một {{blank3}}.",
+              "keywords": [
+                {
+                  "id": "q01-s012-k01",
+                  "placeholder": "blank1",
+                  "answer": "thiệt hại trong chiến tranh",
+                  "order": 1
+                },
+                {
+                  "id": "q01-s012-k02",
+                  "placeholder": "blank2",
+                  "answer": "lấy lại uy tín",
+                  "order": 2
+                },
+                {
+                  "id": "q01-s012-k03",
+                  "placeholder": "blank3",
+                  "answer": "cường quốc thế giới",
+                  "order": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "q01-sec02",
+          "title": "b. Nguyên nhân",
+          "items": [
+            {
+              "type": "subsection",
+              "id": "q01-sub01",
+              "title": "(1) Phát huy vai trò nhân tố con người.",
+              "items": [
+                {
+                  "type": "sentence",
+                  "id": "q01-s013",
+                  "originalText": "Chế độ giáo dục ở Nhật Bản khá phát triển và hoàn thiện",
+                  "text": "Chế độ {{blank1}} ở Nhật Bản khá {{blank2}}",
+                  "keywords": [
+                    {
+                      "id": "q01-s013-k01",
+                      "placeholder": "blank1",
+                      "answer": "giáo dục",
+                      "order": 1
+                    },
+                    {
+                      "id": "q01-s013-k02",
+                      "placeholder": "blank2",
+                      "answer": "phát triển và hoàn thiện",
+                      "order": 2
+                    }
+                  ],
+                  "marker": "++"
+                },
+                {
+                  "type": "sentence",
+                  "id": "q01-s014",
+                  "originalText": "Chú trọng đào tạo đội ngũ công nhân lành nghề, có đủ khả năng nắm bắt và sử dụng những kỹ thuật, công nghệ mới",
+                  "text": "Chú trọng đào tạo đội ngũ {{blank1}}, có đủ khả năng {{blank2}} những {{blank3}}",
+                  "keywords": [
+                    {
+                      "id": "q01-s014-k01",
+                      "placeholder": "blank1",
+                      "answer": "công nhân lành nghề",
+                      "order": 1
+                    },
+                    {
+                      "id": "q01-s014-k02",
+                      "placeholder": "blank2",
+                      "answer": "nắm bắt và sử dụng",
+                      "order": 2
+                    },
+                    {
+                      "id": "q01-s014-k03",
+                      "placeholder": "blank3",
+                      "answer": "kỹ thuật, công nghệ mới",
+                      "order": 3
+                    }
+                  ],
+                  "marker": "++"
+                },
+                {
+                  "type": "sentence",
+                  "id": "q01-s015",
+                  "originalText": "Công nhân được đào tạo không chỉ trong các trường dạy nghề mà có thể đào tạo ngay tại các xí nghiệp",
+                  "text": "Công nhân được đào tạo không chỉ trong các {{blank1}} mà có thể đào tạo ngay tại các {{blank2}}",
+                  "keywords": [
+                    {
+                      "id": "q01-s015-k01",
+                      "placeholder": "blank1",
+                      "answer": "trường dạy nghề",
+                      "order": 1
+                    },
+                    {
+                      "id": "q01-s015-k02",
+                      "placeholder": "blank2",
+                      "answer": "xí nghiệp",
+                      "order": 2
+                    }
+                  ],
+                  "marker": "++"
+                },
+                {
+                  "type": "sentence",
+                  "id": "q01-s016",
+                  "originalText": "Đội ngũ cán bộ khoa học-kỹ thuật khá đông đảo, có chất lượng cao.",
+                  "text": "Đội ngũ {{blank1}} khá {{blank2}}, có {{blank3}}.",
+                  "keywords": [
+                    {
+                      "id": "q01-s016-k01",
+                      "placeholder": "blank1",
+                      "answer": "cán bộ khoa học-kỹ thuật",
+                      "order": 1
+                    },
+                    {
+                      "id": "q01-s016-k02",
+                      "placeholder": "blank2",
+                      "answer": "đông đảo",
+                      "order": 2
+                    },
+                    {
+                      "id": "q01-s016-k03",
+                      "placeholder": "blank3",
+                      "answer": "chất lượng cao",
+                      "order": 3
+                    }
+                  ],
+                  "marker": "++"
+                },
+                {
+                  "type": "sentence",
+                  "id": "q01-s017",
+                  "originalText": "Giới quản lý và kinh doanh của Nhật Bản được đánh giá là những người sắc xảo, nhạy bén",
+                  "text": "Giới {{blank1}} của Nhật Bản được đánh giá là những người {{blank2}}",
+                  "keywords": [
+                    {
+                      "id": "q01-s017-k01",
+                      "placeholder": "blank1",
+                      "answer": "quản lý và kinh doanh",
+                      "order": 1
+                    },
+                    {
+                      "id": "q01-s017-k02",
+                      "placeholder": "blank2",
+                      "answer": "sắc xảo, nhạy bén",
+                      "order": 2
+                    }
+                  ],
+                  "marker": "++"
+                },
+                {
+                  "type": "sentence",
+                  "id": "q01-s018",
+                  "originalText": "trong việc nắm bắt thị trường, đổi mới phương pháp kinh doanh,…",
+                  "text": "trong việc nắm bắt {{blank1}}, đổi mới {{blank2}},…",
+                  "keywords": [
+                    {
+                      "id": "q01-s018-k01",
+                      "placeholder": "blank1",
+                      "answer": "thị trường",
+                      "order": 1
+                    },
+                    {
+                      "id": "q01-s018-k02",
+                      "placeholder": "blank2",
+                      "answer": "phương pháp kinh doanh",
+                      "order": 2
+                    }
+                  ]
+                },
+                {
+                  "type": "sentence",
+                  "id": "q01-s019",
+                  "originalText": "Nhật được giáo dục theo những luân lý của đạo Khổng",
+                  "text": "Nhật được giáo dục theo những luân lý của {{blank1}}",
+                  "keywords": [
+                    {
+                      "id": "q01-s019-k01",
+                      "placeholder": "blank1",
+                      "answer": "đạo Khổng",
+                      "order": 1
+                    }
+                  ],
+                  "marker": "++"
+                },
+                {
+                  "type": "sentence",
+                  "id": "q01-s020",
+                  "originalText": "Thời kỳ hiện đại, những đức tính cần kiệm, kiên trì, lòng trung thành, tính phục tùng… vẫn được đề cao.",
+                  "text": "Thời kỳ hiện đại, những đức tính {{blank1}}… vẫn được {{blank2}}.",
+                  "keywords": [
+                    {
+                      "id": "q01-s020-k01",
+                      "placeholder": "blank1",
+                      "answer": "cần kiệm, kiên trì, lòng trung thành, tính phục tùng",
+                      "order": 1
+                    },
+                    {
+                      "id": "q01-s020-k02",
+                      "placeholder": "blank2",
+                      "answer": "đề cao",
+                      "order": 2
+                    }
+                  ],
+                  "marker": "++"
+                },
+                {
+                  "type": "sentence",
+                  "id": "q01-s021",
+                  "originalText": "Thành công trong việc củng cố kỷ luật lao động, lợi dụng và khai thác sự tận tụy và trung thành của người lao động",
+                  "text": "Thành công trong việc củng cố {{blank1}}, lợi dụng và khai thác sự {{blank2}} của {{blank3}}",
+                  "keywords": [
+                    {
+                      "id": "q01-s021-k01",
+                      "placeholder": "blank1",
+                      "answer": "kỷ luật lao động",
+                      "order": 1
+                    },
+                    {
+                      "id": "q01-s021-k02",
+                      "placeholder": "blank2",
+                      "answer": "tận tụy và trung thành",
+                      "order": 2
+                    },
+                    {
+                      "id": "q01-s021-k03",
+                      "placeholder": "blank3",
+                      "answer": "người lao động",
+                      "order": 3
+                    }
+                  ],
+                  "marker": "++"
+                },
+                {
+                  "type": "sentence",
+                  "id": "q01-s022",
+                  "originalText": "Phát triển kinh tế của Nhật Bản là kết quả của sự kết hợp khéo léo giữa “công nghệ phương Tây” và “tính cách Nhật Bản”",
+                  "text": "Phát triển kinh tế của Nhật Bản là kết quả của sự {{blank1}} giữa “{{blank2}}” và “{{blank3}}”",
+                  "keywords": [
+                    {
+                      "id": "q01-s022-k01",
+                      "placeholder": "blank1",
+                      "answer": "kết hợp khéo léo",
+                      "order": 1
+                    },
+                    {
+                      "id": "q01-s022-k02",
+                      "placeholder": "blank2",
+                      "answer": "công nghệ phương Tây",
+                      "order": 2
+                    },
+                    {
+                      "id": "q01-s022-k03",
+                      "placeholder": "blank3",
+                      "answer": "tính cách Nhật Bản",
+                      "order": 3
+                    }
+                  ],
+                  "marker": "++"
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "id": "q01-note01",
+              "text": "*liên hệ thêm ở câu 4 nha !!!",
+              "relatedQuestionIds": [
+                "q04"
+              ],
+              "interactive": false
+            }
+          ]
+        },
+        {
+          "id": "q01-sec03",
+          "title": "c. Hạn chế",
+          "items": [
+            {
+              "type": "sentence",
+              "id": "q01-s023",
+              "originalText": "Sự mất cân đối nghiêm trọng giữa các vùng kinh tế,",
+              "text": "Sự {{blank1}} giữa các {{blank2}},",
+              "keywords": [
+                {
+                  "id": "q01-s023-k01",
+                  "placeholder": "blank1",
+                  "answer": "mất cân đối nghiêm trọng",
+                  "order": 1
+                },
+                {
+                  "id": "q01-s023-k02",
+                  "placeholder": "blank2",
+                  "answer": "vùng kinh tế",
+                  "order": 2
+                }
+              ],
+              "marker": "+"
+            },
+            {
+              "type": "sentence",
+              "id": "q01-s024",
+              "originalText": "giữa khả năng sản xuất hiện đại với cơ sở hạ tầng lạc hậu,",
+              "text": "giữa {{blank1}} với {{blank2}},",
+              "keywords": [
+                {
+                  "id": "q01-s024-k01",
+                  "placeholder": "blank1",
+                  "answer": "khả năng sản xuất hiện đại",
+                  "order": 1
+                },
+                {
+                  "id": "q01-s024-k02",
+                  "placeholder": "blank2",
+                  "answer": "cơ sở hạ tầng lạc hậu",
+                  "order": 2
+                }
+              ]
+            },
+            {
+              "type": "sentence",
+              "id": "q01-s025",
+              "originalText": "giữa tài chính và tín dụng, giữa tiềm lực của công nghiệp và nông nghiệp",
+              "text": "giữa {{blank1}}, giữa tiềm lực của {{blank2}}",
+              "keywords": [
+                {
+                  "id": "q01-s025-k01",
+                  "placeholder": "blank1",
+                  "answer": "tài chính và tín dụng",
+                  "order": 1
+                },
+                {
+                  "id": "q01-s025-k02",
+                  "placeholder": "blank2",
+                  "answer": "công nghiệp và nông nghiệp",
+                  "order": 2
+                }
+              ]
+            },
+            {
+              "type": "sentence",
+              "id": "q01-s026",
+              "originalText": "Nền kinh tế bấp bênh, không ổn định về thị trường và nguồn nguyên liệu.",
+              "text": "Nền kinh tế {{blank1}} về {{blank2}}.",
+              "keywords": [
+                {
+                  "id": "q01-s026-k01",
+                  "placeholder": "blank1",
+                  "answer": "bấp bênh, không ổn định",
+                  "order": 1
+                },
+                {
+                  "id": "q01-s026-k02",
+                  "placeholder": "blank2",
+                  "answer": "thị trường và nguồn nguyên liệu",
+                  "order": 2
+                }
+              ],
+              "marker": "+"
+            },
+            {
+              "type": "sentence",
+              "id": "q01-s027",
+              "originalText": "Mâu thuẫn xã hội ngày càng gay gắt do các công ty mãi chạy theo lợi nhuận",
+              "text": "{{blank1}} ngày càng gay gắt do các công ty mãi {{blank2}}",
+              "keywords": [
+                {
+                  "id": "q01-s027-k01",
+                  "placeholder": "blank1",
+                  "answer": "Mâu thuẫn xã hội",
+                  "order": 1
+                },
+                {
+                  "id": "q01-s027-k02",
+                  "placeholder": "blank2",
+                  "answer": "chạy theo lợi nhuận",
+                  "order": 2
+                }
+              ],
+              "marker": "+"
+            },
+            {
+              "type": "sentence",
+              "id": "q01-s028",
+              "originalText": "nên đã hạn chế những chi phí cho phúc lợi xã hội, mức sống thấp, vấn đề nhà ở, tai nạn giao thông …",
+              "text": "nên đã hạn chế những chi phí cho {{blank1}}, {{blank2}}, vấn đề {{blank3}}, {{blank4}} …",
+              "keywords": [
+                {
+                  "id": "q01-s028-k01",
+                  "placeholder": "blank1",
+                  "answer": "phúc lợi xã hội",
+                  "order": 1
+                },
+                {
+                  "id": "q01-s028-k02",
+                  "placeholder": "blank2",
+                  "answer": "mức sống thấp",
+                  "order": 2
+                },
+                {
+                  "id": "q01-s028-k03",
+                  "placeholder": "blank3",
+                  "answer": "nhà ở",
+                  "order": 3
+                },
+                {
+                  "id": "q01-s028-k04",
+                  "placeholder": "blank4",
+                  "answer": "tai nạn giao thông",
+                  "order": 4
+                }
+              ]
+            },
+            {
+              "type": "sentence",
+              "id": "q01-s029",
+              "originalText": "Do chạy theo tốc độ tăng trưởng cao, vấn đề môi trường không được chú ý",
+              "text": "Do chạy theo {{blank1}}, vấn đề {{blank2}} không được chú ý",
+              "keywords": [
+                {
+                  "id": "q01-s029-k01",
+                  "placeholder": "blank1",
+                  "answer": "tốc độ tăng trưởng cao",
+                  "order": 1
+                },
+                {
+                  "id": "q01-s029-k02",
+                  "placeholder": "blank2",
+                  "answer": "môi trường",
+                  "order": 2
+                }
+              ],
+              "marker": "+"
+            }
+          ]
+        },
+        {
+          "id": "q01-sec04",
+          "title": "d. Kết quả",
+          "items": [
+            {
+              "type": "sentence",
+              "id": "q01-s030",
+              "originalText": "Mức sống người dân cao lên",
+              "text": "{{blank1}} cao lên",
+              "keywords": [
+                {
+                  "id": "q01-s030-k01",
+                  "placeholder": "blank1",
+                  "answer": "Mức sống người dân",
+                  "order": 1
+                }
+              ],
+              "marker": "(1)"
+            },
+            {
+              "type": "sentence",
+              "id": "q01-s031",
+              "originalText": "Cán cân thanh toán chuyển sang xuất siêu và Nhật bước sang thời đại xuất khẩu tư bản ròng từ năm 1967.",
+              "text": "{{blank1}} chuyển sang {{blank2}} và Nhật bước sang thời đại {{blank3}} từ năm {{blank4}}.",
+              "keywords": [
+                {
+                  "id": "q01-s031-k01",
+                  "placeholder": "blank1",
+                  "answer": "Cán cân thanh toán",
+                  "order": 1
+                },
+                {
+                  "id": "q01-s031-k02",
+                  "placeholder": "blank2",
+                  "answer": "xuất siêu",
+                  "order": 2
+                },
+                {
+                  "id": "q01-s031-k03",
+                  "placeholder": "blank3",
+                  "answer": "xuất khẩu tư bản ròng",
+                  "order": 3
+                },
+                {
+                  "id": "q01-s031-k04",
+                  "placeholder": "blank4",
+                  "answer": "1967",
+                  "order": 4
+                }
+              ],
+              "marker": "(2)"
+            },
+            {
+              "type": "sentence",
+              "id": "q01-s032",
+              "originalText": "Trở thành cường quốc kinh tế số 3 thế giới vào năm 1968.",
+              "text": "Trở thành {{blank1}} vào năm {{blank2}}.",
+              "keywords": [
+                {
+                  "id": "q01-s032-k01",
+                  "placeholder": "blank1",
+                  "answer": "cường quốc kinh tế số 3 thế giới",
+                  "order": 1
+                },
+                {
+                  "id": "q01-s032-k02",
+                  "placeholder": "blank2",
+                  "answer": "1968",
+                  "order": 2
+                }
+              ],
+              "marker": "(3)"
+            },
+            {
+              "type": "sentence",
+              "id": "q01-s033",
+              "originalText": "Chiếm lĩnh vị trí mạnh trên thế giới về các ngành công nghiệp chủ yếu.",
+              "text": "Chiếm lĩnh {{blank1}} trên thế giới về các {{blank2}}.",
+              "keywords": [
+                {
+                  "id": "q01-s033-k01",
+                  "placeholder": "blank1",
+                  "answer": "vị trí mạnh",
+                  "order": 1
+                },
+                {
+                  "id": "q01-s033-k02",
+                  "placeholder": "blank2",
+                  "answer": "ngành công nghiệp chủ yếu",
+                  "order": 2
+                }
+              ]
+            },
+            {
+              "type": "sentence",
+              "id": "q01-s034",
+              "originalText": "Xác lập vị trí và thanh danh trong các sản phẩm công nghiệp cao như: đồ điện, xe máy",
+              "text": "Xác lập {{blank1}} trong các sản phẩm {{blank2}} như: {{blank3}}",
+              "keywords": [
+                {
+                  "id": "q01-s034-k01",
+                  "placeholder": "blank1",
+                  "answer": "vị trí và thanh danh",
+                  "order": 1
+                },
+                {
+                  "id": "q01-s034-k02",
+                  "placeholder": "blank2",
+                  "answer": "công nghiệp cao",
+                  "order": 2
+                },
+                {
+                  "id": "q01-s034-k03",
+                  "placeholder": "blank3",
+                  "answer": "đồ điện, xe máy",
+                  "order": 3
+                }
+              ]
+            },
+            {
+              "type": "sentence",
+              "id": "q01-s035",
+              "originalText": "Tổ chức Olympic tại Tokyo năm 1964,",
+              "text": "Tổ chức {{blank1}} tại {{blank2}} năm {{blank3}},",
+              "keywords": [
+                {
+                  "id": "q01-s035-k01",
+                  "placeholder": "blank1",
+                  "answer": "Olympic",
+                  "order": 1
+                },
+                {
+                  "id": "q01-s035-k02",
+                  "placeholder": "blank2",
+                  "answer": "Tokyo",
+                  "order": 2
+                },
+                {
+                  "id": "q01-s035-k03",
+                  "placeholder": "blank3",
+                  "answer": "1964",
+                  "order": 3
+                }
+              ],
+              "marker": "(4)"
+            },
+            {
+              "type": "sentence",
+              "id": "q01-s036",
+              "originalText": "gia nhập IMF, OECD, GATT (nay là WTO), khai trương Shinkansen năm 1964.",
+              "text": "gia nhập {{blank1}} (nay là {{blank2}}), khai trương {{blank3}} năm 1964.",
+              "keywords": [
+                {
+                  "id": "q01-s036-k01",
+                  "placeholder": "blank1",
+                  "answer": "IMF, OECD, GATT",
+                  "order": 1
+                },
+                {
+                  "id": "q01-s036-k02",
+                  "placeholder": "blank2",
+                  "answer": "WTO",
+                  "order": 2
+                },
+                {
+                  "id": "q01-s036-k03",
+                  "placeholder": "blank3",
+                  "answer": "Shinkansen",
+                  "order": 3
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sourceNotes": [
+        {
+          "type": "spelling",
+          "message": "Tài liệu ghi “mãi chạy theo lợi nhuận”; có thể là “mải”.",
+          "itemIds": [
+            "q01-s027"
+          ]
+        },
+        {
+          "type": "fact-check",
+          "message": "“Cường quốc kinh tế số 3 thế giới năm 1968”: nhiều tài liệu ghi Nhật đứng thứ 2 trong thế giới tư bản; cần thống nhất theo giáo trình.",
+          "itemIds": [
+            "q01-s032"
+          ]
+        },
+        {
+          "type": "fact-check",
+          "message": "Câu gộp “gia nhập IMF, OECD, GATT” cạnh mốc 1964: Nhật gia nhập IMF năm 1952, GATT năm 1955, OECD năm 1964.",
+          "itemIds": [
+            "q01-s036"
+          ]
+        },
+        {
+          "type": "spelling",
+          "message": "Tài liệu ghi “sắc xảo”; chính tả chuẩn là “sắc sảo”.",
+          "itemIds": [
+            "q01-s017"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "number": 2,
+      "question": "Những đặc tính lớn của quá trình phát triển thần kỳ của Nhật Bản (1955-1973): Anh/chị trình bày thành tựu, nguyên nhân (cấu trúc kinh tế hai tầng và hợp tác với các nước), kết quả đạt được trong giai đoạn này?. (chương 4, 5, 6) slide 3 và 5",
+      "references": {
+        "slides": [
+          3,
+          5
+        ],
+        "chapters": [
+          4,
+          5,
+          6
+        ]
+      },
+      "sections": [
+        {
+          "id": "q02-sec01",
+          "title": "a. Thành tựu.",
+          "items": [
+            {
+              "type": "sentence",
+              "id": "q02-s001",
+              "originalText": "Khoảng 20 năm sau chiến tranh giai đoạn (1955-1973), nền kinh tế Nhật Bản phát triển rất nhanh -> giai đoạn phát triển “thần kỳ”.",
+              "text": "Khoảng {{blank1}} sau chiến tranh giai đoạn ({{blank2}}), nền kinh tế Nhật Bản {{blank3}} -> giai đoạn {{blank4}}.",
+              "keywords": [
+                {
+                  "id": "q02-s001-k01",
+                  "placeholder": "blank1",
+                  "answer": "20 năm",
+                  "order": 1
+                },
+                {
+                  "id": "q02-s001-k02",
+                  "placeholder": "blank2",
+                  "answer": "1955-1973",
+                  "order": 2
+                },
+                {
+                  "id": "q02-s001-k03",
+                  "placeholder": "blank3",
+                  "answer": "phát triển rất nhanh",
+                  "order": 3
+                },
+                {
+                  "id": "q02-s001-k04",
+                  "placeholder": "blank4",
+                  "answer": "phát triển “thần kỳ”",
+                  "order": 4
+                }
+              ]
+            },
+            {
+              "type": "sentence",
+              "id": "q02-s002",
+              "originalText": "Một số ngành công nghiệp then chốt đã tăng lên rất nhanh:",
+              "text": "Một số {{blank1}} đã {{blank2}}:",
+              "keywords": [
+                {
+                  "id": "q02-s002-k01",
+                  "placeholder": "blank1",
+                  "answer": "ngành công nghiệp then chốt",
+                  "order": 1
+                },
+                {
+                  "id": "q02-s002-k02",
+                  "placeholder": "blank2",
+                  "answer": "tăng lên rất nhanh",
+                  "order": 2
+                }
+              ]
+            },
+            {
+              "type": "sentence",
+              "id": "q02-s003",
+              "originalText": "Công nghiệp ô tô",
+              "text": "Công nghiệp {{blank1}}",
+              "keywords": [
+                {
+                  "id": "q02-s003-k01",
+                  "placeholder": "blank1",
+                  "answer": "ô tô",
+                  "order": 1
+                }
+              ],
+              "marker": "+"
+            },
+            {
+              "type": "sentence",
+              "id": "q02-s004",
+              "originalText": "Công nghiệp đóng tàu",
+              "text": "Công nghiệp {{blank1}}",
+              "keywords": [
+                {
+                  "id": "q02-s004-k01",
+                  "placeholder": "blank1",
+                  "answer": "đóng tàu",
+                  "order": 1
+                }
+              ],
+              "marker": "+"
+            },
+            {
+              "type": "sentence",
+              "id": "q02-s005",
+              "originalText": "Giao thông vận tải",
+              "text": "{{blank1}}",
+              "keywords": [
+                {
+                  "id": "q02-s005-k01",
+                  "placeholder": "blank1",
+                  "answer": "Giao thông vận tải",
+                  "order": 1
+                }
+              ],
+              "marker": "+"
+            },
+            {
+              "type": "sentence",
+              "id": "q02-s006",
+              "originalText": "Ngoại thương",
+              "text": "{{blank1}}",
+              "keywords": [
+                {
+                  "id": "q02-s006-k01",
+                  "placeholder": "blank1",
+                  "answer": "Ngoại thương",
+                  "order": 1
+                }
+              ],
+              "marker": "+"
+            },
+            {
+              "type": "sentence",
+              "id": "q02-s007",
+              "originalText": "Nông nghiệp tỷ trọng trong tổng sản phẩm quốc dân giảm, nhưng sản lượng và năng suất lao động lại tăng nhanh.",
+              "text": "Nông nghiệp {{blank1}} trong tổng sản phẩm quốc dân giảm, nhưng {{blank2}} và {{blank3}} lại tăng nhanh.",
+              "keywords": [
+                {
+                  "id": "q02-s007-k01",
+                  "placeholder": "blank1",
+                  "answer": "tỷ trọng",
+                  "order": 1
+                },
+                {
+                  "id": "q02-s007-k02",
+                  "placeholder": "blank2",
+                  "answer": "sản lượng",
+                  "order": 2
+                },
+                {
+                  "id": "q02-s007-k03",
+                  "placeholder": "blank3",
+                  "answer": "năng suất lao động",
+                  "order": 3
+                }
+              ],
+              "marker": "+"
+            },
+            {
+              "type": "sentence",
+              "id": "q02-s008",
+              "originalText": "Tình trạng thất nghiệp giảm, người lao động có việc làm tăng lên",
+              "text": "Tình trạng {{blank1}} giảm, {{blank2}} tăng lên",
+              "keywords": [
+                {
+                  "id": "q02-s008-k01",
+                  "placeholder": "blank1",
+                  "answer": "thất nghiệp",
+                  "order": 1
+                },
+                {
+                  "id": "q02-s008-k02",
+                  "placeholder": "blank2",
+                  "answer": "người lao động có việc làm",
+                  "order": 2
+                }
+              ],
+              "marker": "++"
+            },
+            {
+              "type": "sentence",
+              "id": "q02-s009",
+              "originalText": "Mức tiêu dùng ngày càng tăng, cơ cấu bữa ăn đã thay đổi",
+              "text": "{{blank1}} ngày càng tăng, {{blank2}} đã thay đổi",
+              "keywords": [
+                {
+                  "id": "q02-s009-k01",
+                  "placeholder": "blank1",
+                  "answer": "Mức tiêu dùng",
+                  "order": 1
+                },
+                {
+                  "id": "q02-s009-k02",
+                  "placeholder": "blank2",
+                  "answer": "cơ cấu bữa ăn",
+                  "order": 2
+                }
+              ],
+              "marker": "++"
+            },
+            {
+              "type": "sentence",
+              "id": "q02-s010",
+              "originalText": "Thời gian tăng trưởng nhanh, số lượng nhà ở tăng lên và giá đất tăng theo",
+              "text": "Thời gian tăng trưởng nhanh, {{blank1}} tăng lên và {{blank2}} tăng theo",
+              "keywords": [
+                {
+                  "id": "q02-s010-k01",
+                  "placeholder": "blank1",
+                  "answer": "số lượng nhà ở",
+                  "order": 1
+                },
+                {
+                  "id": "q02-s010-k02",
+                  "placeholder": "blank2",
+                  "answer": "giá đất",
+                  "order": 2
+                }
+              ],
+              "marker": "++"
+            },
+            {
+              "type": "sentence",
+              "id": "q02-s011",
+              "originalText": "Thời kỳ tăng trưởng thần kỳ của Nhật Bản làm thay đổi nước Nhật",
+              "text": "Thời kỳ {{blank1}} của Nhật Bản làm {{blank2}}",
+              "keywords": [
+                {
+                  "id": "q02-s011-k01",
+                  "placeholder": "blank1",
+                  "answer": "tăng trưởng thần kỳ",
+                  "order": 1
+                },
+                {
+                  "id": "q02-s011-k02",
+                  "placeholder": "blank2",
+                  "answer": "thay đổi nước Nhật",
+                  "order": 2
+                }
+              ],
+              "marker": "++"
+            },
+            {
+              "type": "sentence",
+              "id": "q02-s012",
+              "originalText": "=> Từ một nước thiệt hại trong chiến tranh, Nhật Bản đã lấy lại uy tín và trở thành một cường quốc thế giới.",
+              "text": "=> Từ một nước {{blank1}}, Nhật Bản đã {{blank2}} và trở thành một {{blank3}}.",
+              "keywords": [
+                {
+                  "id": "q02-s012-k01",
+                  "placeholder": "blank1",
+                  "answer": "thiệt hại trong chiến tranh",
+                  "order": 1
+                },
+                {
+                  "id": "q02-s012-k02",
+                  "placeholder": "blank2",
+                  "answer": "lấy lại uy tín",
+                  "order": 2
+                },
+                {
+                  "id": "q02-s012-k03",
+                  "placeholder": "blank3",
+                  "answer": "cường quốc thế giới",
+                  "order": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "q02-sec02",
+          "title": "(6) Kết hợp cấu trúc kinh tế hai tầng",
+          "items": [
+            {
+              "type": "sentence",
+              "id": "q02-s013",
+              "originalText": "Là sự liên kết, hỗ trợ lẫn nhau giữa khu vực kinh tế hiện đại và khu vực truyền thống.",
+              "text": "Là sự {{blank1}} giữa {{blank2}} và {{blank3}}.",
+              "keywords": [
+                {
+                  "id": "q02-s013-k01",
+                  "placeholder": "blank1",
+                  "answer": "liên kết, hỗ trợ lẫn nhau",
+                  "order": 1
+                },
+                {
+                  "id": "q02-s013-k02",
+                  "placeholder": "blank2",
+                  "answer": "khu vực kinh tế hiện đại",
+                  "order": 2
+                },
+                {
+                  "id": "q02-s013-k03",
+                  "placeholder": "blank3",
+                  "answer": "khu vực truyền thống",
+                  "order": 3
+                }
+              ]
+            },
+            {
+              "type": "sentence",
+              "id": "q02-s014",
+              "originalText": "Khu vực kinh tế hiện đại: bao gồm các công ty lớn với kỹ thuật công nghệ tiên tiến, lượng vốn đầu tư lớn, …",
+              "text": "Khu vực kinh tế hiện đại: bao gồm các {{blank1}} với {{blank2}}, {{blank3}}, …",
+              "keywords": [
+                {
+                  "id": "q02-s014-k01",
+                  "placeholder": "blank1",
+                  "answer": "công ty lớn",
+                  "order": 1
+                },
+                {
+                  "id": "q02-s014-k02",
+                  "placeholder": "blank2",
+                  "answer": "kỹ thuật công nghệ tiên tiến",
+                  "order": 2
+                },
+                {
+                  "id": "q02-s014-k03",
+                  "placeholder": "blank3",
+                  "answer": "lượng vốn đầu tư lớn",
+                  "order": 3
+                }
+              ],
+              "marker": "+"
+            },
+            {
+              "type": "sentence",
+              "id": "q02-s015",
+              "originalText": "Khu vực truyền thống: chủ yếu là các doanh nghiệp nhỏ, sử dụng kỹ thuật công nghệ lạc hậu,",
+              "text": "Khu vực truyền thống: chủ yếu là các {{blank1}}, sử dụng {{blank2}},",
+              "keywords": [
+                {
+                  "id": "q02-s015-k01",
+                  "placeholder": "blank1",
+                  "answer": "doanh nghiệp nhỏ",
+                  "order": 1
+                },
+                {
+                  "id": "q02-s015-k02",
+                  "placeholder": "blank2",
+                  "answer": "kỹ thuật công nghệ lạc hậu",
+                  "order": 2
+                }
+              ],
+              "marker": "+"
+            },
+            {
+              "type": "sentence",
+              "id": "q02-s016",
+              "originalText": "lao động hợp đồng hoặc theo thời vụ, tiền lương và điều kiện làm việc thấp kém",
+              "text": "lao động {{blank1}}, {{blank2}} {{blank3}}",
+              "keywords": [
+                {
+                  "id": "q02-s016-k01",
+                  "placeholder": "blank1",
+                  "answer": "hợp đồng hoặc theo thời vụ",
+                  "order": 1
+                },
+                {
+                  "id": "q02-s016-k02",
+                  "placeholder": "blank2",
+                  "answer": "tiền lương và điều kiện làm việc",
+                  "order": 2
+                },
+                {
+                  "id": "q02-s016-k03",
+                  "placeholder": "blank3",
+                  "answer": "thấp kém",
+                  "order": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "q02-sec03",
+          "title": "(7) Đẩy mạnh hợp tác các nước",
+          "items": [
+            {
+              "type": "subsection",
+              "id": "q02-sub01",
+              "title": "Đẩy mạnh hợp tác với Mỹ",
+              "items": [
+                {
+                  "type": "sentence",
+                  "id": "q02-s017",
+                  "originalText": "Tháng 10/1948 Mỹ chuyển giao quyền quản lý kinh tế - xã hội cho Chính phủ Nhật Bản",
+                  "text": "Tháng {{blank1}} Mỹ chuyển giao {{blank2}} cho {{blank3}}",
+                  "keywords": [
+                    {
+                      "id": "q02-s017-k01",
+                      "placeholder": "blank1",
+                      "answer": "10/1948",
+                      "order": 1
+                    },
+                    {
+                      "id": "q02-s017-k02",
+                      "placeholder": "blank2",
+                      "answer": "quyền quản lý kinh tế - xã hội",
+                      "order": 2
+                    },
+                    {
+                      "id": "q02-s017-k03",
+                      "placeholder": "blank3",
+                      "answer": "Chính phủ Nhật Bản",
+                      "order": 3
+                    }
+                  ],
+                  "marker": "+"
+                },
+                {
+                  "type": "sentence",
+                  "id": "q02-s018",
+                  "originalText": "Thực hiện đường lối kinh tế của Joseph Dodge đã giúp Nhật Bản ổn định nền tài chính tiền tệ.",
+                  "text": "Thực hiện đường lối kinh tế của {{blank1}} đã giúp Nhật Bản {{blank2}} nền {{blank3}}.",
+                  "keywords": [
+                    {
+                      "id": "q02-s018-k01",
+                      "placeholder": "blank1",
+                      "answer": "Joseph Dodge",
+                      "order": 1
+                    },
+                    {
+                      "id": "q02-s018-k02",
+                      "placeholder": "blank2",
+                      "answer": "ổn định",
+                      "order": 2
+                    },
+                    {
+                      "id": "q02-s018-k03",
+                      "placeholder": "blank3",
+                      "answer": "tài chính tiền tệ",
+                      "order": 3
+                    }
+                  ],
+                  "marker": "+"
+                },
+                {
+                  "type": "sentence",
+                  "id": "q02-s019",
+                  "originalText": "Hiệp ước hòa bình San Francisco được ký kết năm 1951, Nhật Bản và Mỹ trở thành bạn hàng của nhau",
+                  "text": "{{blank1}} được ký kết năm {{blank2}}, Nhật Bản và Mỹ trở thành {{blank3}} của nhau",
+                  "keywords": [
+                    {
+                      "id": "q02-s019-k01",
+                      "placeholder": "blank1",
+                      "answer": "Hiệp ước hòa bình San Francisco",
+                      "order": 1
+                    },
+                    {
+                      "id": "q02-s019-k02",
+                      "placeholder": "blank2",
+                      "answer": "1951",
+                      "order": 2
+                    },
+                    {
+                      "id": "q02-s019-k03",
+                      "placeholder": "blank3",
+                      "answer": "bạn hàng",
+                      "order": 3
+                    }
+                  ],
+                  "marker": "+"
+                },
+                {
+                  "type": "sentence",
+                  "id": "q02-s020",
+                  "originalText": "Trong cơ cấu ngoại thương của Nhật Bản thời kỳ này có tới 34% tổng giá trị hàng xuất khẩu sang Mỹ",
+                  "text": "Trong cơ cấu ngoại thương của Nhật Bản thời kỳ này có tới {{blank1}} tổng giá trị hàng {{blank2}} sang Mỹ",
+                  "keywords": [
+                    {
+                      "id": "q02-s020-k01",
+                      "placeholder": "blank1",
+                      "answer": "34%",
+                      "order": 1
+                    },
+                    {
+                      "id": "q02-s020-k02",
+                      "placeholder": "blank2",
+                      "answer": "xuất khẩu",
+                      "order": 2
+                    }
+                  ],
+                  "marker": "+"
+                },
+                {
+                  "type": "sentence",
+                  "id": "q02-s021",
+                  "originalText": "và 30% giá trị hàng nhập của Nhật là từ thị trường Mỹ.",
+                  "text": "và {{blank1}} giá trị hàng {{blank2}} của Nhật là từ thị trường Mỹ.",
+                  "keywords": [
+                    {
+                      "id": "q02-s021-k01",
+                      "placeholder": "blank1",
+                      "answer": "30%",
+                      "order": 1
+                    },
+                    {
+                      "id": "q02-s021-k02",
+                      "placeholder": "blank2",
+                      "answer": "nhập",
+                      "order": 2
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "subsection",
+              "id": "q02-sub02",
+              "title": "Các nước khác",
+              "items": [
+                {
+                  "type": "sentence",
+                  "id": "q02-s022",
+                  "originalText": "Một số nhân tố khác cũng có tác động mạnh mẽ tới sự phát triển kinh tế Nhật Bản thời kỳ này như:",
+                  "text": "Một số {{blank1}} cũng có tác động mạnh mẽ tới sự {{blank2}} Nhật Bản thời kỳ này như:",
+                  "keywords": [
+                    {
+                      "id": "q02-s022-k01",
+                      "placeholder": "blank1",
+                      "answer": "nhân tố khác",
+                      "order": 1
+                    },
+                    {
+                      "id": "q02-s022-k02",
+                      "placeholder": "blank2",
+                      "answer": "phát triển kinh tế",
+                      "order": 2
+                    }
+                  ]
+                },
+                {
+                  "type": "sentence",
+                  "id": "q02-s023",
+                  "originalText": "Xu thế hội nhập quốc tế, hợp tác và nhất thể hóa kinh tế tư bản chủ nghĩa,",
+                  "text": "Xu thế {{blank1}}, hợp tác và {{blank2}} kinh tế tư bản chủ nghĩa,",
+                  "keywords": [
+                    {
+                      "id": "q02-s023-k01",
+                      "placeholder": "blank1",
+                      "answer": "hội nhập quốc tế",
+                      "order": 1
+                    },
+                    {
+                      "id": "q02-s023-k02",
+                      "placeholder": "blank2",
+                      "answer": "nhất thể hóa",
+                      "order": 2
+                    }
+                  ],
+                  "marker": "+"
+                },
+                {
+                  "type": "sentence",
+                  "id": "q02-s024",
+                  "originalText": "xu thế hòa hoãn và hợp tác của các công ty độc quyền quốc tế,…",
+                  "text": "xu thế {{blank1}} của các {{blank2}},…",
+                  "keywords": [
+                    {
+                      "id": "q02-s024-k01",
+                      "placeholder": "blank1",
+                      "answer": "hòa hoãn và hợp tác",
+                      "order": 1
+                    },
+                    {
+                      "id": "q02-s024-k02",
+                      "placeholder": "blank2",
+                      "answer": "công ty độc quyền quốc tế",
+                      "order": 2
+                    }
+                  ]
+                },
+                {
+                  "type": "sentence",
+                  "id": "q02-s025",
+                  "originalText": "Năm 1955, Nhật Bản xin gia nhập hiệp định chung thuế quan và mậu dịch (GATT -> nay là WTO),",
+                  "text": "Năm {{blank1}}, Nhật Bản xin gia nhập {{blank2}} (GATT -> nay là {{blank3}}),",
+                  "keywords": [
+                    {
+                      "id": "q02-s025-k01",
+                      "placeholder": "blank1",
+                      "answer": "1955",
+                      "order": 1
+                    },
+                    {
+                      "id": "q02-s025-k02",
+                      "placeholder": "blank2",
+                      "answer": "hiệp định chung thuế quan và mậu dịch",
+                      "order": 2
+                    },
+                    {
+                      "id": "q02-s025-k03",
+                      "placeholder": "blank3",
+                      "answer": "WTO",
+                      "order": 3
+                    }
+                  ],
+                  "marker": "+"
+                },
+                {
+                  "type": "sentence",
+                  "id": "q02-s026",
+                  "originalText": "tháng 4/1964 trở thành thành viên của IMF và OECD",
+                  "text": "tháng {{blank1}} trở thành thành viên của {{blank2}}",
+                  "keywords": [
+                    {
+                      "id": "q02-s026-k01",
+                      "placeholder": "blank1",
+                      "answer": "4/1964",
+                      "order": 1
+                    },
+                    {
+                      "id": "q02-s026-k02",
+                      "placeholder": "blank2",
+                      "answer": "IMF và OECD",
+                      "order": 2
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "q02-sec04",
+          "title": "c. Hạn chế",
+          "items": [
+            {
+              "type": "sentence",
+              "id": "q02-s027",
+              "originalText": "Sự mất cân đối nghiêm trọng giữa các vùng kinh tế,",
+              "text": "Sự {{blank1}} giữa các {{blank2}},",
+              "keywords": [
+                {
+                  "id": "q02-s027-k01",
+                  "placeholder": "blank1",
+                  "answer": "mất cân đối nghiêm trọng",
+                  "order": 1
+                },
+                {
+                  "id": "q02-s027-k02",
+                  "placeholder": "blank2",
+                  "answer": "vùng kinh tế",
+                  "order": 2
+                }
+              ],
+              "marker": "+"
+            },
+            {
+              "type": "sentence",
+              "id": "q02-s028",
+              "originalText": "giữa khả năng sản xuất hiện đại với cơ sở hạ tầng lạc hậu,",
+              "text": "giữa {{blank1}} với {{blank2}},",
+              "keywords": [
+                {
+                  "id": "q02-s028-k01",
+                  "placeholder": "blank1",
+                  "answer": "khả năng sản xuất hiện đại",
+                  "order": 1
+                },
+                {
+                  "id": "q02-s028-k02",
+                  "placeholder": "blank2",
+                  "answer": "cơ sở hạ tầng lạc hậu",
+                  "order": 2
+                }
+              ]
+            },
+            {
+              "type": "sentence",
+              "id": "q02-s029",
+              "originalText": "giữa tài chính và tín dụng, giữa tiềm lực của công nghiệp và nông nghiệp",
+              "text": "giữa {{blank1}}, giữa tiềm lực của {{blank2}}",
+              "keywords": [
+                {
+                  "id": "q02-s029-k01",
+                  "placeholder": "blank1",
+                  "answer": "tài chính và tín dụng",
+                  "order": 1
+                },
+                {
+                  "id": "q02-s029-k02",
+                  "placeholder": "blank2",
+                  "answer": "công nghiệp và nông nghiệp",
+                  "order": 2
+                }
+              ]
+            },
+            {
+              "type": "sentence",
+              "id": "q02-s030",
+              "originalText": "Nền kinh tế bấp bênh, không ổn định về thị trường và nguồn nguyên liệu.",
+              "text": "Nền kinh tế {{blank1}} về {{blank2}}.",
+              "keywords": [
+                {
+                  "id": "q02-s030-k01",
+                  "placeholder": "blank1",
+                  "answer": "bấp bênh, không ổn định",
+                  "order": 1
+                },
+                {
+                  "id": "q02-s030-k02",
+                  "placeholder": "blank2",
+                  "answer": "thị trường và nguồn nguyên liệu",
+                  "order": 2
+                }
+              ],
+              "marker": "+"
+            },
+            {
+              "type": "sentence",
+              "id": "q02-s031",
+              "originalText": "Mâu thuẫn xã hội ngày càng gay gắt do các công ty mãi chạy theo lợi nhuận",
+              "text": "{{blank1}} ngày càng gay gắt do các công ty mãi {{blank2}}",
+              "keywords": [
+                {
+                  "id": "q02-s031-k01",
+                  "placeholder": "blank1",
+                  "answer": "Mâu thuẫn xã hội",
+                  "order": 1
+                },
+                {
+                  "id": "q02-s031-k02",
+                  "placeholder": "blank2",
+                  "answer": "chạy theo lợi nhuận",
+                  "order": 2
+                }
+              ],
+              "marker": "+"
+            },
+            {
+              "type": "sentence",
+              "id": "q02-s032",
+              "originalText": "nên đã hạn chế những chi phí cho phúc lợi xã hội, mức sống thấp, vấn đề nhà ở, tai nạn giao thông …",
+              "text": "nên đã hạn chế những chi phí cho {{blank1}}, {{blank2}}, vấn đề {{blank3}}, {{blank4}} …",
+              "keywords": [
+                {
+                  "id": "q02-s032-k01",
+                  "placeholder": "blank1",
+                  "answer": "phúc lợi xã hội",
+                  "order": 1
+                },
+                {
+                  "id": "q02-s032-k02",
+                  "placeholder": "blank2",
+                  "answer": "mức sống thấp",
+                  "order": 2
+                },
+                {
+                  "id": "q02-s032-k03",
+                  "placeholder": "blank3",
+                  "answer": "nhà ở",
+                  "order": 3
+                },
+                {
+                  "id": "q02-s032-k04",
+                  "placeholder": "blank4",
+                  "answer": "tai nạn giao thông",
+                  "order": 4
+                }
+              ]
+            },
+            {
+              "type": "sentence",
+              "id": "q02-s033",
+              "originalText": "Do chạy theo tốc độ tăng trưởng cao, vấn đề môi trường không được chú ý",
+              "text": "Do chạy theo {{blank1}}, vấn đề {{blank2}} không được chú ý",
+              "keywords": [
+                {
+                  "id": "q02-s033-k01",
+                  "placeholder": "blank1",
+                  "answer": "tốc độ tăng trưởng cao",
+                  "order": 1
+                },
+                {
+                  "id": "q02-s033-k02",
+                  "placeholder": "blank2",
+                  "answer": "môi trường",
+                  "order": 2
+                }
+              ],
+              "marker": "+"
+            }
+          ]
+        },
+        {
+          "id": "q02-sec05",
+          "title": "d. Kết quả",
+          "items": [
+            {
+              "type": "sentence",
+              "id": "q02-s034",
+              "originalText": "Mức sống người dân cao lên",
+              "text": "{{blank1}} cao lên",
+              "keywords": [
+                {
+                  "id": "q02-s034-k01",
+                  "placeholder": "blank1",
+                  "answer": "Mức sống người dân",
+                  "order": 1
+                }
+              ],
+              "marker": "(1)"
+            },
+            {
+              "type": "sentence",
+              "id": "q02-s035",
+              "originalText": "Cán cân thanh toán chuyển sang xuất siêu và Nhật bước sang thời đại xuất khẩu tư bản ròng từ năm 1967.",
+              "text": "{{blank1}} chuyển sang {{blank2}} và Nhật bước sang thời đại {{blank3}} từ năm {{blank4}}.",
+              "keywords": [
+                {
+                  "id": "q02-s035-k01",
+                  "placeholder": "blank1",
+                  "answer": "Cán cân thanh toán",
+                  "order": 1
+                },
+                {
+                  "id": "q02-s035-k02",
+                  "placeholder": "blank2",
+                  "answer": "xuất siêu",
+                  "order": 2
+                },
+                {
+                  "id": "q02-s035-k03",
+                  "placeholder": "blank3",
+                  "answer": "xuất khẩu tư bản ròng",
+                  "order": 3
+                },
+                {
+                  "id": "q02-s035-k04",
+                  "placeholder": "blank4",
+                  "answer": "1967",
+                  "order": 4
+                }
+              ],
+              "marker": "(2)"
+            },
+            {
+              "type": "sentence",
+              "id": "q02-s036",
+              "originalText": "Trở thành cường quốc kinh tế số 3 thế giới vào năm 1968.",
+              "text": "Trở thành {{blank1}} vào năm {{blank2}}.",
+              "keywords": [
+                {
+                  "id": "q02-s036-k01",
+                  "placeholder": "blank1",
+                  "answer": "cường quốc kinh tế số 3 thế giới",
+                  "order": 1
+                },
+                {
+                  "id": "q02-s036-k02",
+                  "placeholder": "blank2",
+                  "answer": "1968",
+                  "order": 2
+                }
+              ],
+              "marker": "(3)"
+            },
+            {
+              "type": "sentence",
+              "id": "q02-s037",
+              "originalText": "Chiếm lĩnh vị trí mạnh trên thế giới về các ngành công nghiệp chủ yếu.",
+              "text": "Chiếm lĩnh {{blank1}} trên thế giới về các {{blank2}}.",
+              "keywords": [
+                {
+                  "id": "q02-s037-k01",
+                  "placeholder": "blank1",
+                  "answer": "vị trí mạnh",
+                  "order": 1
+                },
+                {
+                  "id": "q02-s037-k02",
+                  "placeholder": "blank2",
+                  "answer": "ngành công nghiệp chủ yếu",
+                  "order": 2
+                }
+              ]
+            },
+            {
+              "type": "sentence",
+              "id": "q02-s038",
+              "originalText": "Xác lập vị trí và thanh danh trong các sản phẩm công nghiệp cao như: đồ điện, xe máy",
+              "text": "Xác lập {{blank1}} trong các sản phẩm {{blank2}} như: {{blank3}}",
+              "keywords": [
+                {
+                  "id": "q02-s038-k01",
+                  "placeholder": "blank1",
+                  "answer": "vị trí và thanh danh",
+                  "order": 1
+                },
+                {
+                  "id": "q02-s038-k02",
+                  "placeholder": "blank2",
+                  "answer": "công nghiệp cao",
+                  "order": 2
+                },
+                {
+                  "id": "q02-s038-k03",
+                  "placeholder": "blank3",
+                  "answer": "đồ điện, xe máy",
+                  "order": 3
+                }
+              ]
+            },
+            {
+              "type": "sentence",
+              "id": "q02-s039",
+              "originalText": "Tổ chức Olympic tại Tokyo năm 1964,",
+              "text": "Tổ chức {{blank1}} tại {{blank2}} năm {{blank3}},",
+              "keywords": [
+                {
+                  "id": "q02-s039-k01",
+                  "placeholder": "blank1",
+                  "answer": "Olympic",
+                  "order": 1
+                },
+                {
+                  "id": "q02-s039-k02",
+                  "placeholder": "blank2",
+                  "answer": "Tokyo",
+                  "order": 2
+                },
+                {
+                  "id": "q02-s039-k03",
+                  "placeholder": "blank3",
+                  "answer": "1964",
+                  "order": 3
+                }
+              ],
+              "marker": "(4)"
+            },
+            {
+              "type": "sentence",
+              "id": "q02-s040",
+              "originalText": "gia nhập IMF, OECD, GATT (nay là WTO), khai trương Shinkansen năm 1964.",
+              "text": "gia nhập {{blank1}} (nay là {{blank2}}), khai trương {{blank3}} năm 1964.",
+              "keywords": [
+                {
+                  "id": "q02-s040-k01",
+                  "placeholder": "blank1",
+                  "answer": "IMF, OECD, GATT",
+                  "order": 1
+                },
+                {
+                  "id": "q02-s040-k02",
+                  "placeholder": "blank2",
+                  "answer": "WTO",
+                  "order": 2
+                },
+                {
+                  "id": "q02-s040-k03",
+                  "placeholder": "blank3",
+                  "answer": "Shinkansen",
+                  "order": 3
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "id": "q02-note01",
+              "text": "Này xem làm ví dụ thôi nha!!!!",
+              "relatedQuestionIds": [],
+              "interactive": false
+            },
+            {
+              "type": "example",
+              "id": "q02-ex01",
+              "title": "Ví dụ tham khảo",
+              "referenceOnly": true,
+              "items": [
+                {
+                  "type": "subsection",
+                  "id": "q02-sub03",
+                  "title": "Đặc điểm kinh tế:",
+                  "items": [
+                    {
+                      "type": "subsection",
+                      "id": "q02-sub04",
+                      "title": "Vị thế toàn cầu:",
+                      "items": [
+                        {
+                          "type": "note",
+                          "id": "q02-note02",
+                          "text": "Thành viên G7, G20.",
+                          "relatedQuestionIds": [],
+                          "interactive": false
+                        },
+                        {
+                          "type": "note",
+                          "id": "q02-note03",
+                          "text": "Dự trữ ngoại tệ lớn, cán cân thương mại thặng dư từ những năm 1970.",
+                          "relatedQuestionIds": [],
+                          "interactive": false
+                        }
+                      ]
+                    },
+                    {
+                      "type": "note",
+                      "id": "q02-note04",
+                      "text": "Ngành trọng điểm: Ngân hàng, bảo hiểm, bất động sản, bán lẻ, giao thông, viễn thông.",
+                      "relatedQuestionIds": [],
+                      "interactive": false
+                    },
+                    {
+                      "type": "note",
+                      "id": "q02-note05",
+                      "text": "Khoa học và công nghệ: Dẫn đầu về vi mạch, người máy, kỹ thuật sinh học, thiết bị viễn thông.",
+                      "relatedQuestionIds": [],
+                      "interactive": false
+                    },
+                    {
+                      "type": "note",
+                      "id": "q02-note06",
+                      "text": "Thách thức: Nợ công lớn (8,6 nghìn tỷ USD năm 2023), dân số già.",
+                      "relatedQuestionIds": [],
+                      "interactive": false
+                    }
+                  ]
+                },
+                {
+                  "type": "subsection",
+                  "id": "q02-sub05",
+                  "title": "Vai trò đối với khu vực và thế giới:",
+                  "items": [
+                    {
+                      "type": "subsection",
+                      "id": "q02-sub06",
+                      "title": "1. Toàn cầu:",
+                      "items": [
+                        {
+                          "type": "note",
+                          "id": "q02-note07",
+                          "text": "Cung cấp vốn đầu tư, viện trợ phát triển lớn nhất thế giới.",
+                          "relatedQuestionIds": [],
+                          "interactive": false
+                        },
+                        {
+                          "type": "note",
+                          "id": "q02-note08",
+                          "text": "Sản xuất và xuất khẩu hàng đầu, tiết kiệm cao.",
+                          "relatedQuestionIds": [],
+                          "interactive": false
+                        },
+                        {
+                          "type": "note",
+                          "id": "q02-note09",
+                          "text": "Thị trường chứng khoán lớn thứ hai thế giới.",
+                          "relatedQuestionIds": [],
+                          "interactive": false
+                        }
+                      ]
+                    },
+                    {
+                      "type": "subsection",
+                      "id": "q02-sub07",
+                      "title": "2. Khu vực Châu Á - Thái Bình Dương:",
+                      "items": [
+                        {
+                          "type": "note",
+                          "id": "q02-note10",
+                          "text": "Cung cấp vốn, kỹ thuật, thiết bị sản xuất.",
+                          "relatedQuestionIds": [],
+                          "interactive": false
+                        },
+                        {
+                          "type": "note",
+                          "id": "q02-note11",
+                          "text": "Đối tác thương mại quan trọng với ASEAN (ví dụ: 70% dầu thô Việt Nam xuất khẩu sang Nhật Bản).",
+                          "relatedQuestionIds": [],
+                          "interactive": false
+                        },
+                        {
+                          "type": "note",
+                          "id": "q02-note12",
+                          "text": "Viện trợ phát triển chính thức (ODA) chủ yếu dành cho Indonesia, Trung Quốc, Philippines, Bangladesh, và Việt Nam.",
+                          "relatedQuestionIds": [],
+                          "interactive": false
+                        },
+                        {
+                          "type": "note",
+                          "id": "q02-note13",
+                          "text": "Hỗ trợ giáo dục, cấp học bổng cho sinh viên khu vực.",
+                          "relatedQuestionIds": [],
+                          "interactive": false
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "subsection",
+                  "id": "q02-sub08",
+                  "title": "Tác động:",
+                  "items": [
+                    {
+                      "type": "note",
+                      "id": "q02-note14",
+                      "text": "Thúc đẩy tăng trưởng kinh tế khu vực.",
+                      "relatedQuestionIds": [],
+                      "interactive": false
+                    },
+                    {
+                      "type": "note",
+                      "id": "q02-note15",
+                      "text": "Góp phần cải thiện cán cân thương mại và điều chỉnh cơ cấu ngành của các nước láng giềng.",
+                      "relatedQuestionIds": [],
+                      "interactive": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sourceNotes": [
+        {
+          "type": "spelling",
+          "message": "Tài liệu ghi “mãi chạy theo lợi nhuận”; có thể là “mải”.",
+          "itemIds": [
+            "q02-s031"
+          ]
+        },
+        {
+          "type": "fact-check",
+          "message": "“Cường quốc kinh tế số 3 thế giới năm 1968”: nhiều tài liệu ghi Nhật đứng thứ 2 trong thế giới tư bản; cần thống nhất theo giáo trình.",
+          "itemIds": [
+            "q02-s036"
+          ]
+        },
+        {
+          "type": "fact-check",
+          "message": "Câu gộp “gia nhập IMF, OECD, GATT” cạnh mốc 1964: Nhật gia nhập IMF năm 1952, GATT năm 1955, OECD năm 1964.",
+          "itemIds": [
+            "q02-s040"
+          ]
+        },
+        {
+          "type": "structure",
+          "message": "Đề 2 không có tiêu đề “b. Nguyên nhân”, đánh số nhảy đến (6), (7). Có mục “c. Hạn chế” dù đề bài không hỏi; vẫn giữ lại.",
+          "itemIds": []
+        },
+        {
+          "type": "confirm",
+          "message": "Ghi chú “Này xem làm ví dụ” được hiểu là áp dụng cho phần phía sau (Đặc điểm kinh tế, Vai trò, Tác động) nên đặt referenceOnly = true. Ký tự “à” đứng đầu ghi chú được xem là mũi tên lỗi khi sao chép và đã bỏ.",
+          "itemIds": []
+        },
+        {
+          "type": "fact-check",
+          "message": "“Tháng 4/1964 trở thành thành viên của IMF và OECD”: Nhật là thành viên IMF từ 1952; tháng 4/1964 là lúc nhận quy chế Điều VIII của IMF và gia nhập OECD.",
+          "itemIds": [
+            "q02-s026"
+          ]
+        },
+        {
+          "type": "fact-check",
+          "message": "Mốc 10/1948 về việc Mỹ chuyển giao quyền quản lý kinh tế - xã hội cần đối chiếu giáo trình (thời kỳ chiếm đóng kết thúc năm 1952).",
+          "itemIds": [
+            "q02-s017"
+          ]
+        },
+        {
+          "type": "fact-check",
+          "message": "Phần tham khảo có số liệu/nhận định có thể đã cũ hoặc cần kiểm tra: nợ công 8,6 nghìn tỷ USD (2023), thặng dư thương mại từ thập niên 1970, viện trợ lớn nhất thế giới, thị trường chứng khoán lớn thứ hai, 70% dầu thô Việt Nam xuất sang Nhật.",
+          "itemIds": []
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "number": 3,
+      "question": "Vai trò tư bản và công nghệ nước ngoài: anh/chị khái quát nguồn lực phát triển kinh tế và phân tích nguồn lực vốn đầu tư của Nhật Bản? (chương 6, 9, 11) slide 5.",
+      "references": {
+        "slides": [
+          5
+        ],
+        "chapters": [
+          6,
+          9,
+          11
+        ]
+      },
+      "sections": [
+        {
+          "id": "q03-sec01",
+          "title": "1. Các nguồn lực phát triển.",
+          "items": [
+            {
+              "type": "sentence",
+              "id": "q03-s001",
+              "originalText": "Nguồn lực (Resource) là toàn bộ những yếu tố trong và ngoài nước đã, đang và sẽ tham gia vào quá trình thúc đẩy, phát triển kinh tế xã hội của một quốc gia",
+              "text": "Nguồn lực (Resource) là {{blank1}} {{blank2}} đã, đang và sẽ tham gia vào quá trình {{blank3}} của một {{blank4}}",
+              "keywords": [
+                {
+                  "id": "q03-s001-k01",
+                  "placeholder": "blank1",
+                  "answer": "toàn bộ những yếu tố",
+                  "order": 1
+                },
+                {
+                  "id": "q03-s001-k02",
+                  "placeholder": "blank2",
+                  "answer": "trong và ngoài nước",
+                  "order": 2
+                },
+                {
+                  "id": "q03-s001-k03",
+                  "placeholder": "blank3",
+                  "answer": "thúc đẩy, phát triển kinh tế xã hội",
+                  "order": 3
+                },
+                {
+                  "id": "q03-s001-k04",
+                  "placeholder": "blank4",
+                  "answer": "quốc gia",
+                  "order": 4
+                }
+              ]
+            },
+            {
+              "type": "subsection",
+              "id": "q03-sub01",
+              "title": "Nói cách khác:",
+              "items": [
+                {
+                  "type": "sentence",
+                  "id": "q03-s002",
+                  "originalText": "Nguồn lực là tổng thể vị trí địa lí",
+                  "text": "Nguồn lực là tổng thể {{blank1}}",
+                  "keywords": [
+                    {
+                      "id": "q03-s002-k01",
+                      "placeholder": "blank1",
+                      "answer": "vị trí địa lí",
+                      "order": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "sentence",
+                  "id": "q03-s003",
+                  "originalText": "Các nguồn tài nguyên thiên nhiên,",
+                  "text": "Các nguồn {{blank1}},",
+                  "keywords": [
+                    {
+                      "id": "q03-s003-k01",
+                      "placeholder": "blank1",
+                      "answer": "tài nguyên thiên nhiên",
+                      "order": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "sentence",
+                  "id": "q03-s004",
+                  "originalText": "Hệ thống tài sản quốc gia, nguồn nhân lực,",
+                  "text": "Hệ thống {{blank1}}, {{blank2}},",
+                  "keywords": [
+                    {
+                      "id": "q03-s004-k01",
+                      "placeholder": "blank1",
+                      "answer": "tài sản quốc gia",
+                      "order": 1
+                    },
+                    {
+                      "id": "q03-s004-k02",
+                      "placeholder": "blank2",
+                      "answer": "nguồn nhân lực",
+                      "order": 2
+                    }
+                  ]
+                },
+                {
+                  "type": "sentence",
+                  "id": "q03-s005",
+                  "originalText": "Đường lối chính sách, vốn, thị trường,... ở cả trong và ngoài nước",
+                  "text": "{{blank1}},... ở cả trong và ngoài nước",
+                  "keywords": [
+                    {
+                      "id": "q03-s005-k01",
+                      "placeholder": "blank1",
+                      "answer": "Đường lối chính sách, vốn, thị trường",
+                      "order": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "sentence",
+                  "id": "q03-s006",
+                  "originalText": "có thể khai thác nhằm phục vụ cho việc phát triển kinh tế của một quốc gia.",
+                  "text": "có thể {{blank1}} nhằm phục vụ cho việc {{blank2}} của một quốc gia.",
+                  "keywords": [
+                    {
+                      "id": "q03-s006-k01",
+                      "placeholder": "blank1",
+                      "answer": "khai thác",
+                      "order": 1
+                    },
+                    {
+                      "id": "q03-s006-k02",
+                      "placeholder": "blank2",
+                      "answer": "phát triển kinh tế",
+                      "order": 2
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "subsection",
+              "id": "q03-sub02",
+              "title": "1.2. Vốn đầu tư",
+              "items": [
+                {
+                  "type": "subsection",
+                  "id": "q03-sub03",
+                  "title": "a. Vốn trong nước",
+                  "items": [
+                    {
+                      "type": "sentence",
+                      "id": "q03-s007",
+                      "originalText": "Sau chiến tranh thế giới thứ II kết thúc, vào năm 1951-1952 chính phủ đề ra chính sách cơ bản nhằm thúc đẩy quá trình tích lũy vốn.",
+                      "text": "Sau chiến tranh thế giới thứ II kết thúc, vào năm {{blank1}} chính phủ đề ra chính sách cơ bản nhằm thúc đẩy quá trình {{blank2}}.",
+                      "keywords": [
+                        {
+                          "id": "q03-s007-k01",
+                          "placeholder": "blank1",
+                          "answer": "1951-1952",
+                          "order": 1
+                        },
+                        {
+                          "id": "q03-s007-k02",
+                          "placeholder": "blank2",
+                          "answer": "tích lũy vốn",
+                          "order": 2
+                        }
+                      ]
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q03-s008",
+                      "originalText": "Hướng vào việc thu hút tiền vốn quốc gia đưa vào sản xuất.",
+                      "text": "Hướng vào việc thu hút {{blank1}} đưa vào {{blank2}}.",
+                      "keywords": [
+                        {
+                          "id": "q03-s008-k01",
+                          "placeholder": "blank1",
+                          "answer": "tiền vốn quốc gia",
+                          "order": 1
+                        },
+                        {
+                          "id": "q03-s008-k02",
+                          "placeholder": "blank2",
+                          "answer": "sản xuất",
+                          "order": 2
+                        }
+                      ],
+                      "marker": "-"
+                    },
+                    {
+                      "type": "example",
+                      "id": "q03-ex01",
+                      "title": "Ví dụ",
+                      "referenceOnly": false,
+                      "items": [
+                        {
+                          "type": "sentence",
+                          "id": "q03-s009",
+                          "originalText": "Ví dụ: Ngân hàng cấp vốn cho các ngành công nghiệp chủ chốt.",
+                          "text": "Ví dụ: {{blank1}} cấp vốn cho các {{blank2}}.",
+                          "keywords": [
+                            {
+                              "id": "q03-s009-k01",
+                              "placeholder": "blank1",
+                              "answer": "Ngân hàng",
+                              "order": 1
+                            },
+                            {
+                              "id": "q03-s009-k02",
+                              "placeholder": "blank2",
+                              "answer": "ngành công nghiệp chủ chốt",
+                              "order": 2
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "subsection",
+                      "id": "q03-sub04",
+                      "title": "- Cải cách thuế:",
+                      "items": [
+                        {
+                          "type": "sentence",
+                          "id": "q03-s010",
+                          "originalText": "Chế độ lũy tiến đối với các công ty kinh doanh đã được thông qua",
+                          "text": "Chế độ {{blank1}} đối với các {{blank2}} đã được thông qua",
+                          "keywords": [
+                            {
+                              "id": "q03-s010-k01",
+                              "placeholder": "blank1",
+                              "answer": "lũy tiến",
+                              "order": 1
+                            },
+                            {
+                              "id": "q03-s010-k02",
+                              "placeholder": "blank2",
+                              "answer": "công ty kinh doanh",
+                              "order": 2
+                            }
+                          ],
+                          "marker": "+"
+                        },
+                        {
+                          "type": "sentence",
+                          "id": "q03-s011",
+                          "originalText": "Đánh thuế ưu đãi nhằm khuyến khích đầu tư",
+                          "text": "Đánh thuế {{blank1}} nhằm khuyến khích {{blank2}}",
+                          "keywords": [
+                            {
+                              "id": "q03-s011-k01",
+                              "placeholder": "blank1",
+                              "answer": "ưu đãi",
+                              "order": 1
+                            },
+                            {
+                              "id": "q03-s011-k02",
+                              "placeholder": "blank2",
+                              "answer": "đầu tư",
+                              "order": 2
+                            }
+                          ],
+                          "marker": "+"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q03-s012",
+                      "originalText": "Thực hiện chế độ phân phối ngoại tệ có trọng điểm.",
+                      "text": "Thực hiện chế độ {{blank1}} có {{blank2}}.",
+                      "keywords": [
+                        {
+                          "id": "q03-s012-k01",
+                          "placeholder": "blank1",
+                          "answer": "phân phối ngoại tệ",
+                          "order": 1
+                        },
+                        {
+                          "id": "q03-s012-k02",
+                          "placeholder": "blank2",
+                          "answer": "trọng điểm",
+                          "order": 2
+                        }
+                      ],
+                      "marker": "-"
+                    },
+                    {
+                      "type": "example",
+                      "id": "q03-ex02",
+                      "title": "Ví dụ",
+                      "referenceOnly": false,
+                      "items": [
+                        {
+                          "type": "sentence",
+                          "id": "q03-s013",
+                          "originalText": "Ví dụ như: hàng quý chính phủ đưa ra một ngân sách nhập khẩu",
+                          "text": "Ví dụ như: {{blank1}} chính phủ đưa ra một {{blank2}}",
+                          "keywords": [
+                            {
+                              "id": "q03-s013-k01",
+                              "placeholder": "blank1",
+                              "answer": "hàng quý",
+                              "order": 1
+                            },
+                            {
+                              "id": "q03-s013-k02",
+                              "placeholder": "blank2",
+                              "answer": "ngân sách nhập khẩu",
+                              "order": 2
+                            }
+                          ]
+                        },
+                        {
+                          "type": "sentence",
+                          "id": "q03-s014",
+                          "originalText": "trong đó ngoại tệ được phân phối cho một số vật tư cần nhập khẩu.",
+                          "text": "trong đó {{blank1}} được phân phối cho một số {{blank2}}.",
+                          "keywords": [
+                            {
+                              "id": "q03-s014-k01",
+                              "placeholder": "blank1",
+                              "answer": "ngoại tệ",
+                              "order": 1
+                            },
+                            {
+                              "id": "q03-s014-k02",
+                              "placeholder": "blank2",
+                              "answer": "vật tư cần nhập khẩu",
+                              "order": 2
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q03-s015",
+                      "originalText": "Khuyến khích nhập khẩu kỹ thuật.",
+                      "text": "Khuyến khích {{blank1}}.",
+                      "keywords": [
+                        {
+                          "id": "q03-s015-k01",
+                          "placeholder": "blank1",
+                          "answer": "nhập khẩu kỹ thuật",
+                          "order": 1
+                        }
+                      ],
+                      "marker": "-"
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q03-s016",
+                      "originalText": "Nhờ chính sách này việc nhập khẩu kỹ thuật thông qua hợp tác công ty nước ngoài đã tăng nhanh",
+                      "text": "Nhờ chính sách này việc nhập khẩu kỹ thuật thông qua {{blank1}} đã {{blank2}}",
+                      "keywords": [
+                        {
+                          "id": "q03-s016-k01",
+                          "placeholder": "blank1",
+                          "answer": "hợp tác công ty nước ngoài",
+                          "order": 1
+                        },
+                        {
+                          "id": "q03-s016-k02",
+                          "placeholder": "blank2",
+                          "answer": "tăng nhanh",
+                          "order": 2
+                        }
+                      ]
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q03-s017",
+                      "originalText": "Nhật Bản đổi mới nhanh công nghệ sản xuất của mình.",
+                      "text": "Nhật Bản đổi mới nhanh {{blank1}} của mình.",
+                      "keywords": [
+                        {
+                          "id": "q03-s017-k01",
+                          "placeholder": "blank1",
+                          "answer": "công nghệ sản xuất",
+                          "order": 1
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "subsection",
+                  "id": "q03-sub05",
+                  "title": "b. Vốn nước ngoài",
+                  "items": [
+                    {
+                      "type": "subsection",
+                      "id": "q03-sub06",
+                      "title": "* Thu hút vốn FDI vào Nhật Bản.",
+                      "items": [
+                        {
+                          "type": "sentence",
+                          "id": "q03-s018",
+                          "originalText": "Trên thực tế, vốn FDI đầu tư vào thị trường Nhật Bản vẫn rất hạn chế.",
+                          "text": "Trên thực tế, vốn {{blank1}} đầu tư vào thị trường Nhật Bản vẫn {{blank2}}.",
+                          "keywords": [
+                            {
+                              "id": "q03-s018-k01",
+                              "placeholder": "blank1",
+                              "answer": "FDI",
+                              "order": 1
+                            },
+                            {
+                              "id": "q03-s018-k02",
+                              "placeholder": "blank2",
+                              "answer": "rất hạn chế",
+                              "order": 2
+                            }
+                          ]
+                        },
+                        {
+                          "type": "sentence",
+                          "id": "q03-s019",
+                          "originalText": "Được lý giải bởi hai nhân tố:",
+                          "text": "Được lý giải bởi {{blank1}}:",
+                          "keywords": [
+                            {
+                              "id": "q03-s019-k01",
+                              "placeholder": "blank1",
+                              "answer": "hai nhân tố",
+                              "order": 1
+                            }
+                          ]
+                        },
+                        {
+                          "type": "sentence",
+                          "id": "q03-s020",
+                          "originalText": "Tài nguyên của Nhật Bản nghèo trong khi đó giá nhân công lao động lại cao.",
+                          "text": "{{blank1}} của Nhật Bản {{blank2}} trong khi đó {{blank3}} lại {{blank4}}.",
+                          "keywords": [
+                            {
+                              "id": "q03-s020-k01",
+                              "placeholder": "blank1",
+                              "answer": "Tài nguyên",
+                              "order": 1
+                            },
+                            {
+                              "id": "q03-s020-k02",
+                              "placeholder": "blank2",
+                              "answer": "nghèo",
+                              "order": 2
+                            },
+                            {
+                              "id": "q03-s020-k03",
+                              "placeholder": "blank3",
+                              "answer": "giá nhân công lao động",
+                              "order": 3
+                            },
+                            {
+                              "id": "q03-s020-k04",
+                              "placeholder": "blank4",
+                              "answer": "cao",
+                              "order": 4
+                            }
+                          ],
+                          "marker": "-"
+                        },
+                        {
+                          "type": "sentence",
+                          "id": "q03-s021",
+                          "originalText": "Vốn FDI không phải là điều mà Nhật Bản khuyến khích,",
+                          "text": "Vốn FDI {{blank1}} là điều mà Nhật Bản khuyến khích,",
+                          "keywords": [
+                            {
+                              "id": "q03-s021-k01",
+                              "placeholder": "blank1",
+                              "answer": "không phải",
+                              "order": 1
+                            }
+                          ],
+                          "marker": "-"
+                        },
+                        {
+                          "type": "sentence",
+                          "id": "q03-s022",
+                          "originalText": "tuy đã tự do hóa nhưng bản thân các công ty Nhật vẫn tìm mọi cách để hạn chế sự xâm nhập của các công ty nước ngoài vào thị trường trong nước.",
+                          "text": "tuy đã {{blank1}} nhưng bản thân các {{blank2}} vẫn tìm mọi cách để {{blank3}} của các công ty nước ngoài vào {{blank4}}.",
+                          "keywords": [
+                            {
+                              "id": "q03-s022-k01",
+                              "placeholder": "blank1",
+                              "answer": "tự do hóa",
+                              "order": 1
+                            },
+                            {
+                              "id": "q03-s022-k02",
+                              "placeholder": "blank2",
+                              "answer": "công ty Nhật",
+                              "order": 2
+                            },
+                            {
+                              "id": "q03-s022-k03",
+                              "placeholder": "blank3",
+                              "answer": "hạn chế sự xâm nhập",
+                              "order": 3
+                            },
+                            {
+                              "id": "q03-s022-k04",
+                              "placeholder": "blank4",
+                              "answer": "thị trường trong nước",
+                              "order": 4
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "subsection",
+                      "id": "q03-sub07",
+                      "title": "* Vốn đầu tư của Nhật Bản ra nước ngoài.",
+                      "items": [
+                        {
+                          "type": "sentence",
+                          "id": "q03-s023",
+                          "originalText": "FDI của Nhật Bản ra nước ngoài khá ổn định trong giai đoạn trước năm 1985",
+                          "text": "FDI của Nhật Bản ra nước ngoài khá {{blank1}} trong giai đoạn trước năm {{blank2}}",
+                          "keywords": [
+                            {
+                              "id": "q03-s023-k01",
+                              "placeholder": "blank1",
+                              "answer": "ổn định",
+                              "order": 1
+                            },
+                            {
+                              "id": "q03-s023-k02",
+                              "placeholder": "blank2",
+                              "answer": "1985",
+                              "order": 2
+                            }
+                          ]
+                        },
+                        {
+                          "type": "sentence",
+                          "id": "q03-s024",
+                          "originalText": "Sau năm 1985, đồng Yên đã lên giá mạnh làm các doanh nghiệp Nhật Bản mất dần lợi thế cạnh tranh quốc tế",
+                          "text": "Sau năm {{blank1}}, {{blank2}} đã lên giá mạnh làm các doanh nghiệp Nhật Bản mất dần {{blank3}}",
+                          "keywords": [
+                            {
+                              "id": "q03-s024-k01",
+                              "placeholder": "blank1",
+                              "answer": "1985",
+                              "order": 1
+                            },
+                            {
+                              "id": "q03-s024-k02",
+                              "placeholder": "blank2",
+                              "answer": "đồng Yên",
+                              "order": 2
+                            },
+                            {
+                              "id": "q03-s024-k03",
+                              "placeholder": "blank3",
+                              "answer": "lợi thế cạnh tranh quốc tế",
+                              "order": 3
+                            }
+                          ]
+                        },
+                        {
+                          "type": "sentence",
+                          "id": "q03-s025",
+                          "originalText": "vì vậy buộc phải chuyển mạnh cơ sở sản xuất ra nước ngoài",
+                          "text": "vì vậy buộc phải chuyển mạnh {{blank1}} ra {{blank2}}",
+                          "keywords": [
+                            {
+                              "id": "q03-s025-k01",
+                              "placeholder": "blank1",
+                              "answer": "cơ sở sản xuất",
+                              "order": 1
+                            },
+                            {
+                              "id": "q03-s025-k02",
+                              "placeholder": "blank2",
+                              "answer": "nước ngoài",
+                              "order": 2
+                            }
+                          ]
+                        },
+                        {
+                          "type": "subsection",
+                          "id": "q03-sub08",
+                          "title": "+ Thị trường đầu tư.",
+                          "items": [
+                            {
+                              "type": "note",
+                              "id": "q03-note01",
+                              "text": "Nhật",
+                              "relatedQuestionIds": [],
+                              "interactive": false
+                            },
+                            {
+                              "type": "sentence",
+                              "id": "q03-s026",
+                              "originalText": "Nhật Bản chủ yếu tập trung ở Bắc Mỹ, Châu Âu và Châu Á",
+                              "text": "Nhật Bản chủ yếu tập trung ở {{blank1}}",
+                              "keywords": [
+                                {
+                                  "id": "q03-s026-k01",
+                                  "placeholder": "blank1",
+                                  "answer": "Bắc Mỹ, Châu Âu và Châu Á",
+                                  "order": 1
+                                }
+                              ]
+                            },
+                            {
+                              "type": "sentence",
+                              "id": "q03-s027",
+                              "originalText": "Giai đoạn 1 đầu những năm 1990 mức FDI đầu tư vào EU giảm.",
+                              "text": "Giai đoạn 1 đầu những năm {{blank1}} mức FDI đầu tư vào {{blank2}} {{blank3}}.",
+                              "keywords": [
+                                {
+                                  "id": "q03-s027-k01",
+                                  "placeholder": "blank1",
+                                  "answer": "1990",
+                                  "order": 1
+                                },
+                                {
+                                  "id": "q03-s027-k02",
+                                  "placeholder": "blank2",
+                                  "answer": "EU",
+                                  "order": 2
+                                },
+                                {
+                                  "id": "q03-s027-k03",
+                                  "placeholder": "blank3",
+                                  "answer": "giảm",
+                                  "order": 3
+                                }
+                              ],
+                              "marker": "-"
+                            },
+                            {
+                              "type": "sentence",
+                              "id": "q03-s028",
+                              "originalText": "Giai đoạn 2 nửa sau những năm 1990, FDI đầu tư vào EU có xu hướng tăng trở lại.",
+                              "text": "Giai đoạn 2 nửa sau những năm 1990, FDI đầu tư vào EU có xu hướng {{blank1}}.",
+                              "keywords": [
+                                {
+                                  "id": "q03-s028-k01",
+                                  "placeholder": "blank1",
+                                  "answer": "tăng trở lại",
+                                  "order": 1
+                                }
+                              ],
+                              "marker": "-"
+                            },
+                            {
+                              "type": "sentence",
+                              "id": "q03-s029",
+                              "originalText": "Cuối những năm 1980 trở lại đây, hướng tập trung đầu tư vào thị trường Châu Á, nhất là Đông Á.",
+                              "text": "Cuối những năm {{blank1}} trở lại đây, hướng tập trung đầu tư vào thị trường {{blank2}}, nhất là {{blank3}}.",
+                              "keywords": [
+                                {
+                                  "id": "q03-s029-k01",
+                                  "placeholder": "blank1",
+                                  "answer": "1980",
+                                  "order": 1
+                                },
+                                {
+                                  "id": "q03-s029-k02",
+                                  "placeholder": "blank2",
+                                  "answer": "Châu Á",
+                                  "order": 2
+                                },
+                                {
+                                  "id": "q03-s029-k03",
+                                  "placeholder": "blank3",
+                                  "answer": "Đông Á",
+                                  "order": 3
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "id": "q03-note02",
+              "text": "-----",
+              "relatedQuestionIds": [],
+              "interactive": false
+            }
+          ]
+        },
+        {
+          "id": "q03-sec02",
+          "title": "(2) Tích lũy vốn, sử dung vốn đầu tư có hiệu quả cao",
+          "items": [
+            {
+              "type": "subsection",
+              "id": "q03-sub09",
+              "title": "+ Tích lũy vốn",
+              "items": [
+                {
+                  "type": "sentence",
+                  "id": "q03-s030",
+                  "originalText": "Tỷ lệ tích lũy vốn thường xuyên của thời kỳ này khoảng từ 30 đến 35% thu nhập quốc dân, gấp hơn hai lần so với Mỹ, Anh",
+                  "text": "Tỷ lệ tích lũy vốn thường xuyên của thời kỳ này khoảng từ {{blank1}} {{blank2}}, gấp {{blank3}} so với {{blank4}}",
+                  "keywords": [
+                    {
+                      "id": "q03-s030-k01",
+                      "placeholder": "blank1",
+                      "answer": "30 đến 35%",
+                      "order": 1
+                    },
+                    {
+                      "id": "q03-s030-k02",
+                      "placeholder": "blank2",
+                      "answer": "thu nhập quốc dân",
+                      "order": 2
+                    },
+                    {
+                      "id": "q03-s030-k03",
+                      "placeholder": "blank3",
+                      "answer": "hơn hai lần",
+                      "order": 3
+                    },
+                    {
+                      "id": "q03-s030-k04",
+                      "placeholder": "blank4",
+                      "answer": "Mỹ, Anh",
+                      "order": 4
+                    }
+                  ],
+                  "marker": "++"
+                },
+                {
+                  "type": "sentence",
+                  "id": "q03-s031",
+                  "originalText": "Tỷ lệ đầu tư vào tư bản cố định trong tổng sản phẩm xã hội của Nhật Bản cao",
+                  "text": "Tỷ lệ đầu tư vào {{blank1}} trong {{blank2}} của Nhật Bản {{blank3}}",
+                  "keywords": [
+                    {
+                      "id": "q03-s031-k01",
+                      "placeholder": "blank1",
+                      "answer": "tư bản cố định",
+                      "order": 1
+                    },
+                    {
+                      "id": "q03-s031-k02",
+                      "placeholder": "blank2",
+                      "answer": "tổng sản phẩm xã hội",
+                      "order": 2
+                    },
+                    {
+                      "id": "q03-s031-k03",
+                      "placeholder": "blank3",
+                      "answer": "cao",
+                      "order": 3
+                    }
+                  ],
+                  "marker": "++"
+                },
+                {
+                  "type": "sentence",
+                  "id": "q03-s032",
+                  "originalText": "Đây là một trong những nhân tố quyết định nhất, bảo đảm cho nền kinh tế Nhật Bản phát triển với tốc độ cao.",
+                  "text": "Đây là một trong những {{blank1}}, bảo đảm cho nền kinh tế Nhật Bản phát triển với {{blank2}}.",
+                  "keywords": [
+                    {
+                      "id": "q03-s032-k01",
+                      "placeholder": "blank1",
+                      "answer": "nhân tố quyết định nhất",
+                      "order": 1
+                    },
+                    {
+                      "id": "q03-s032-k02",
+                      "placeholder": "blank2",
+                      "answer": "tốc độ cao",
+                      "order": 2
+                    }
+                  ]
+                },
+                {
+                  "type": "subsection",
+                  "id": "q03-sub10",
+                  "title": "Giải pháp duy trì mức tích lũy cao của Nhật Bản là:",
+                  "items": [
+                    {
+                      "type": "sentence",
+                      "id": "q03-s033",
+                      "originalText": "Tận dụng triệt để nguồn lao động trong nước, áp dụng chế độ tiền lương thấp.",
+                      "text": "Tận dụng triệt để {{blank1}}, áp dụng chế độ {{blank2}}.",
+                      "keywords": [
+                        {
+                          "id": "q03-s033-k01",
+                          "placeholder": "blank1",
+                          "answer": "nguồn lao động trong nước",
+                          "order": 1
+                        },
+                        {
+                          "id": "q03-s033-k02",
+                          "placeholder": "blank2",
+                          "answer": "tiền lương thấp",
+                          "order": 2
+                        }
+                      ]
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q03-s034",
+                      "originalText": "Nhật Bản đã chú ý khai thác và sử dụng tốt nguồn tiết kiệm cá nhân.",
+                      "text": "Nhật Bản đã chú ý khai thác và sử dụng tốt nguồn {{blank1}}.",
+                      "keywords": [
+                        {
+                          "id": "q03-s034-k01",
+                          "placeholder": "blank1",
+                          "answer": "tiết kiệm cá nhân",
+                          "order": 1
+                        }
+                      ]
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q03-s035",
+                      "originalText": "Giảm chi phí quân sự xuống mức dưới 1% tổng sản phẩm quốc dân (ở Mỹ là 9-10%)",
+                      "text": "Giảm {{blank1}} xuống mức dưới {{blank2}} tổng sản phẩm quốc dân (ở Mỹ là {{blank3}})",
+                      "keywords": [
+                        {
+                          "id": "q03-s035-k01",
+                          "placeholder": "blank1",
+                          "answer": "chi phí quân sự",
+                          "order": 1
+                        },
+                        {
+                          "id": "q03-s035-k02",
+                          "placeholder": "blank2",
+                          "answer": "1%",
+                          "order": 2
+                        },
+                        {
+                          "id": "q03-s035-k03",
+                          "placeholder": "blank3",
+                          "answer": "9-10%",
+                          "order": 3
+                        }
+                      ]
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q03-s036",
+                      "originalText": "Chính phủ Nhật Bản đã hạn chế các khoản chi tiêu cho phúc lợi xã hội, y tế, nhà ở…",
+                      "text": "Chính phủ Nhật Bản đã hạn chế các khoản chi tiêu cho {{blank1}}…",
+                      "keywords": [
+                        {
+                          "id": "q03-s036-k01",
+                          "placeholder": "blank1",
+                          "answer": "phúc lợi xã hội, y tế, nhà ở",
+                          "order": 1
+                        }
+                      ]
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q03-s037",
+                      "originalText": "Bộ máy hành chính cũng được chú ý giảm tới mức tối thiểu",
+                      "text": "{{blank1}} cũng được chú ý giảm tới mức {{blank2}}",
+                      "keywords": [
+                        {
+                          "id": "q03-s037-k01",
+                          "placeholder": "blank1",
+                          "answer": "Bộ máy hành chính",
+                          "order": 1
+                        },
+                        {
+                          "id": "q03-s037-k02",
+                          "placeholder": "blank2",
+                          "answer": "tối thiểu",
+                          "order": 2
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "sentence",
+                  "id": "q03-s038",
+                  "originalText": "Giải pháp nguồn vốn từ bên ngoài cũng đóng vai trò khá quan trọng đối với nền kinh tế Nhật",
+                  "text": "Giải pháp {{blank1}} cũng đóng vai trò khá quan trọng đối với nền kinh tế Nhật",
+                  "keywords": [
+                    {
+                      "id": "q03-s038-k01",
+                      "placeholder": "blank1",
+                      "answer": "nguồn vốn từ bên ngoài",
+                      "order": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "sentence",
+                  "id": "q03-s039",
+                  "originalText": "Nguồn viện trợ phát triển chính thức (ODA) chủ yếu được dành cho việc cải tạo, hiện đại hóa cơ sở hạ tầng và phát triển công nghiệp nặng",
+                  "text": "Nguồn {{blank1}} chủ yếu được dành cho việc {{blank2}} và phát triển {{blank3}}",
+                  "keywords": [
+                    {
+                      "id": "q03-s039-k01",
+                      "placeholder": "blank1",
+                      "answer": "viện trợ phát triển chính thức (ODA)",
+                      "order": 1
+                    },
+                    {
+                      "id": "q03-s039-k02",
+                      "placeholder": "blank2",
+                      "answer": "cải tạo, hiện đại hóa cơ sở hạ tầng",
+                      "order": 2
+                    },
+                    {
+                      "id": "q03-s039-k03",
+                      "placeholder": "blank3",
+                      "answer": "công nghiệp nặng",
+                      "order": 3
+                    }
+                  ]
+                },
+                {
+                  "type": "sentence",
+                  "id": "q03-s040",
+                  "originalText": "Vay trực tiếp và tiếp nhận đầu tư cổ phiếu nước ngoài chiếm 89%",
+                  "text": "{{blank1}} và tiếp nhận {{blank2}} chiếm {{blank3}}",
+                  "keywords": [
+                    {
+                      "id": "q03-s040-k01",
+                      "placeholder": "blank1",
+                      "answer": "Vay trực tiếp",
+                      "order": 1
+                    },
+                    {
+                      "id": "q03-s040-k02",
+                      "placeholder": "blank2",
+                      "answer": "đầu tư cổ phiếu nước ngoài",
+                      "order": 2
+                    },
+                    {
+                      "id": "q03-s040-k03",
+                      "placeholder": "blank3",
+                      "answer": "89%",
+                      "order": 3
+                    }
+                  ]
+                },
+                {
+                  "type": "sentence",
+                  "id": "q03-s041",
+                  "originalText": "Nguồn tín dụng của nước ngoài, tín dụng Mỹ giữ vai trò quan trọng thông qua các tổ chức như:",
+                  "text": "Nguồn tín dụng của nước ngoài, {{blank1}} giữ vai trò quan trọng thông qua các tổ chức như:",
+                  "keywords": [
+                    {
+                      "id": "q03-s041-k01",
+                      "placeholder": "blank1",
+                      "answer": "tín dụng Mỹ",
+                      "order": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "sentence",
+                  "id": "q03-s042",
+                  "originalText": "Ngân hàng Xuất-Nhập khẩu Mỹ, Ngân hàng Phát triển Quốc tế, Quỹ Tiền tệ Quốc tế (IMF),…",
+                  "text": "{{blank1}},…",
+                  "keywords": [
+                    {
+                      "id": "q03-s042-k01",
+                      "placeholder": "blank1",
+                      "answer": "Ngân hàng Xuất-Nhập khẩu Mỹ, Ngân hàng Phát triển Quốc tế, Quỹ Tiền tệ Quốc tế (IMF)",
+                      "order": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "sentence",
+                  "id": "q03-s043",
+                  "originalText": "=> sau chiến tranh, Nhật Bản không phụ thuộc nhiều vào nguồn vốn bên ngoài",
+                  "text": "=> sau chiến tranh, Nhật Bản {{blank1}} vào {{blank2}}",
+                  "keywords": [
+                    {
+                      "id": "q03-s043-k01",
+                      "placeholder": "blank1",
+                      "answer": "không phụ thuộc nhiều",
+                      "order": 1
+                    },
+                    {
+                      "id": "q03-s043-k02",
+                      "placeholder": "blank2",
+                      "answer": "nguồn vốn bên ngoài",
+                      "order": 2
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "subsection",
+              "id": "q03-sub11",
+              "title": "+ Sử dụng vốn",
+              "items": [
+                {
+                  "type": "subsection",
+                  "id": "q03-sub12",
+                  "title": "Trong sử dụng vốn",
+                  "items": [
+                    {
+                      "type": "sentence",
+                      "id": "q03-s044",
+                      "originalText": "Tập trung vào những ngành sản xuất lớn, hiện đại và có hiệu quả cao",
+                      "text": "Tập trung vào những ngành sản xuất {{blank1}} và có {{blank2}}",
+                      "keywords": [
+                        {
+                          "id": "q03-s044-k01",
+                          "placeholder": "blank1",
+                          "answer": "lớn, hiện đại",
+                          "order": 1
+                        },
+                        {
+                          "id": "q03-s044-k02",
+                          "placeholder": "blank2",
+                          "answer": "hiệu quả cao",
+                          "order": 2
+                        }
+                      ],
+                      "marker": "++"
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q03-s045",
+                      "originalText": "Áp dụng khoa học - kỹ thuật hiện đại, hợp lý hóa quy trình sản xuất, nâng cao hiệu quả của tư bản đầu tư.",
+                      "text": "Áp dụng {{blank1}}, hợp lý hóa {{blank2}}, nâng cao {{blank3}}.",
+                      "keywords": [
+                        {
+                          "id": "q03-s045-k01",
+                          "placeholder": "blank1",
+                          "answer": "khoa học - kỹ thuật hiện đại",
+                          "order": 1
+                        },
+                        {
+                          "id": "q03-s045-k02",
+                          "placeholder": "blank2",
+                          "answer": "quy trình sản xuất",
+                          "order": 2
+                        },
+                        {
+                          "id": "q03-s045-k03",
+                          "placeholder": "blank3",
+                          "answer": "hiệu quả của tư bản đầu tư",
+                          "order": 3
+                        }
+                      ],
+                      "marker": "++"
+                    }
+                  ]
+                },
+                {
+                  "type": "subsection",
+                  "id": "q03-sub13",
+                  "title": "Về đầu tư trong nước",
+                  "items": [
+                    {
+                      "type": "sentence",
+                      "id": "q03-s046",
+                      "originalText": "Phần lớn số vốn được tập trung vào các ngành then chốt như luyện kim, đóng tàu, chế tạo máy, hóa chất, điện tử và vi điện tử…",
+                      "text": "Phần lớn số vốn được tập trung vào các {{blank1}} như {{blank2}}…",
+                      "keywords": [
+                        {
+                          "id": "q03-s046-k01",
+                          "placeholder": "blank1",
+                          "answer": "ngành then chốt",
+                          "order": 1
+                        },
+                        {
+                          "id": "q03-s046-k02",
+                          "placeholder": "blank2",
+                          "answer": "luyện kim, đóng tàu, chế tạo máy, hóa chất, điện tử và vi điện tử",
+                          "order": 2
+                        }
+                      ],
+                      "marker": "++"
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q03-s047",
+                      "originalText": "Vốn đầu tư cũng được tập trung vào đổi mới thiết bị sản xuất.",
+                      "text": "Vốn đầu tư cũng được tập trung vào {{blank1}}.",
+                      "keywords": [
+                        {
+                          "id": "q03-s047-k01",
+                          "placeholder": "blank1",
+                          "answer": "đổi mới thiết bị sản xuất",
+                          "order": 1
+                        }
+                      ],
+                      "marker": "++"
+                    }
+                  ]
+                },
+                {
+                  "type": "subsection",
+                  "id": "q03-sub14",
+                  "title": "Về đầu tư nước ngoài",
+                  "items": [
+                    {
+                      "type": "sentence",
+                      "id": "q03-s048",
+                      "originalText": "Chủ yếu đầu tư ở khu vực Đông Nam Á với những kỹ nghệ sử dụng nhiều lao động, thích hợp với trình độ của các nước này",
+                      "text": "Chủ yếu đầu tư ở khu vực {{blank1}} với những kỹ nghệ sử dụng {{blank2}}, thích hợp với {{blank3}} của các nước này",
+                      "keywords": [
+                        {
+                          "id": "q03-s048-k01",
+                          "placeholder": "blank1",
+                          "answer": "Đông Nam Á",
+                          "order": 1
+                        },
+                        {
+                          "id": "q03-s048-k02",
+                          "placeholder": "blank2",
+                          "answer": "nhiều lao động",
+                          "order": 2
+                        },
+                        {
+                          "id": "q03-s048-k03",
+                          "placeholder": "blank3",
+                          "answer": "trình độ",
+                          "order": 3
+                        }
+                      ],
+                      "marker": "++"
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q03-s049",
+                      "originalText": "Nửa cuối thập kỷ 60, Nhật Bản đã chú ý nhiều hơn vào đầu tư khai thác tài nguyên, đồng thời đa dạng hóa khu vực đầu tư",
+                      "text": "Nửa cuối thập kỷ {{blank1}}, Nhật Bản đã chú ý nhiều hơn vào đầu tư {{blank2}}, đồng thời {{blank3}}",
+                      "keywords": [
+                        {
+                          "id": "q03-s049-k01",
+                          "placeholder": "blank1",
+                          "answer": "60",
+                          "order": 1
+                        },
+                        {
+                          "id": "q03-s049-k02",
+                          "placeholder": "blank2",
+                          "answer": "khai thác tài nguyên",
+                          "order": 2
+                        },
+                        {
+                          "id": "q03-s049-k03",
+                          "placeholder": "blank3",
+                          "answer": "đa dạng hóa khu vực đầu tư",
+                          "order": 3
+                        }
+                      ],
+                      "marker": "++"
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q03-s050",
+                      "originalText": "Năm 1973, cơ cấu đầu tư theo khu vực cũng thay đổi",
+                      "text": "Năm {{blank1}}, cơ cấu đầu tư theo khu vực cũng thay đổi",
+                      "keywords": [
+                        {
+                          "id": "q03-s050-k01",
+                          "placeholder": "blank1",
+                          "answer": "1973",
+                          "order": 1
+                        }
+                      ],
+                      "marker": "++"
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q03-s051",
+                      "originalText": "theo hướng tăng tỷ trọng đầu tư vào Mỹ và châu Âu, giảm tỷ trọng đầu tư vào Trung và Nam Mỹ.",
+                      "text": "theo hướng tăng tỷ trọng đầu tư vào {{blank1}}, giảm tỷ trọng đầu tư vào {{blank2}}.",
+                      "keywords": [
+                        {
+                          "id": "q03-s051-k01",
+                          "placeholder": "blank1",
+                          "answer": "Mỹ và châu Âu",
+                          "order": 1
+                        },
+                        {
+                          "id": "q03-s051-k02",
+                          "placeholder": "blank2",
+                          "answer": "Trung và Nam Mỹ",
+                          "order": 2
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "sentence",
+                  "id": "q03-s052",
+                  "originalText": "=> Đầu thập kỷ 70, sức cạnh tranh và vị thế của các công ty của Nhật Bản đã tăng lên nhanh chóng",
+                  "text": "=> Đầu thập kỷ {{blank1}}, {{blank2}} của các công ty của Nhật Bản đã {{blank3}}",
+                  "keywords": [
+                    {
+                      "id": "q03-s052-k01",
+                      "placeholder": "blank1",
+                      "answer": "70",
+                      "order": 1
+                    },
+                    {
+                      "id": "q03-s052-k02",
+                      "placeholder": "blank2",
+                      "answer": "sức cạnh tranh và vị thế",
+                      "order": 2
+                    },
+                    {
+                      "id": "q03-s052-k03",
+                      "placeholder": "blank3",
+                      "answer": "tăng lên nhanh chóng",
+                      "order": 3
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sourceNotes": [
+        {
+          "type": "spelling",
+          "message": "Tiêu đề mục (2) ghi “sử dung”; có thể là “sử dụng”.",
+          "itemIds": []
+        },
+        {
+          "type": "confirm",
+          "message": "Dòng “Nhật” đứng riêng dưới “Thị trường đầu tư” có vẻ bị cắt dở; lưu dưới dạng ghi chú. Tài liệu có mục 1.2 nhưng không có 1.1.",
+          "itemIds": []
+        },
+        {
+          "type": "confirm",
+          "message": "Tỷ lệ 89% không nêu rõ tính trên tổng nào.",
+          "itemIds": [
+            "q03-s040"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "number": 4,
+      "question": "Vai trò tư bản và công nghệ nước ngoài: anh/chị khái quát nguồn lực phát triển kinh tế và phân tích nguồn lực lao động của Nhật Bản? (chương 11,12,9) slide 5",
+      "references": {
+        "slides": [
+          5
+        ],
+        "chapters": [
+          11,
+          12,
+          9
+        ]
+      },
+      "sections": [
+        {
+          "id": "q04-sec01",
+          "title": "1.3. Lao động",
+          "items": [
+            {
+              "type": "subsection",
+              "id": "q04-sub01",
+              "title": "a. Giáo dục nghề ở Nhật Bản.",
+              "items": [
+                {
+                  "type": "subsection",
+                  "id": "q04-sub02",
+                  "title": "Giáo dục nghề ở Nhật Bản:",
+                  "items": [
+                    {
+                      "type": "sentence",
+                      "id": "q04-s001",
+                      "originalText": "Ba điểm về mối quan hệ giữa giáo dục và sự phát triển thần kỳ từ sau thời Minh Trị đến niên đại 1960",
+                      "text": "Ba điểm về mối quan hệ giữa {{blank1}} và {{blank2}} từ sau thời {{blank3}} đến niên đại {{blank4}}",
+                      "keywords": [
+                        {
+                          "id": "q04-s001-k01",
+                          "placeholder": "blank1",
+                          "answer": "giáo dục",
+                          "order": 1
+                        },
+                        {
+                          "id": "q04-s001-k02",
+                          "placeholder": "blank2",
+                          "answer": "sự phát triển thần kỳ",
+                          "order": 2
+                        },
+                        {
+                          "id": "q04-s001-k03",
+                          "placeholder": "blank3",
+                          "answer": "Minh Trị",
+                          "order": 3
+                        },
+                        {
+                          "id": "q04-s001-k04",
+                          "placeholder": "blank4",
+                          "answer": "1960",
+                          "order": 4
+                        }
+                      ]
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q04-s002",
+                      "originalText": "Thời kỳ đầu Minh Trị, Nhật Bản so với các nước tiên tiến vẫn còn lạc hậu.",
+                      "text": "Thời kỳ đầu Minh Trị, Nhật Bản so với các nước tiên tiến vẫn còn {{blank1}}.",
+                      "keywords": [
+                        {
+                          "id": "q04-s002-k01",
+                          "placeholder": "blank1",
+                          "answer": "lạc hậu",
+                          "order": 1
+                        }
+                      ],
+                      "marker": "(1)"
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q04-s003",
+                      "originalText": "NB đã áp dụng các chế độ giáo dục hiện đại,",
+                      "text": "NB đã áp dụng các {{blank1}},",
+                      "keywords": [
+                        {
+                          "id": "q04-s003-k01",
+                          "placeholder": "blank1",
+                          "answer": "chế độ giáo dục hiện đại",
+                          "order": 1
+                        }
+                      ]
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q04-s004",
+                      "originalText": "đặc biệt là sự phổ cập giáo dục phổ thông đối với hộ nông dân, là tầng lớp chiếm đa số trong dân cư.",
+                      "text": "đặc biệt là sự {{blank1}} đối với {{blank2}}, là tầng lớp chiếm {{blank3}} trong dân cư.",
+                      "keywords": [
+                        {
+                          "id": "q04-s004-k01",
+                          "placeholder": "blank1",
+                          "answer": "phổ cập giáo dục phổ thông",
+                          "order": 1
+                        },
+                        {
+                          "id": "q04-s004-k02",
+                          "placeholder": "blank2",
+                          "answer": "hộ nông dân",
+                          "order": 2
+                        },
+                        {
+                          "id": "q04-s004-k03",
+                          "placeholder": "blank3",
+                          "answer": "đa số",
+                          "order": 3
+                        }
+                      ]
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q04-s005",
+                      "originalText": "NB đã tạo được một vị thế nhất định khi đạt được tốc độ tăng trưởng kinh tế thần kỳ vào thế kỷ 20.",
+                      "text": "NB đã tạo được một {{blank1}} khi đạt được tốc độ tăng trưởng kinh tế thần kỳ vào thế kỷ {{blank2}}.",
+                      "keywords": [
+                        {
+                          "id": "q04-s005-k01",
+                          "placeholder": "blank1",
+                          "answer": "vị thế nhất định",
+                          "order": 1
+                        },
+                        {
+                          "id": "q04-s005-k02",
+                          "placeholder": "blank2",
+                          "answer": "20",
+                          "order": 2
+                        }
+                      ],
+                      "marker": "(2)"
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q04-s006",
+                      "originalText": "Nguyên nhân: giáo dục đào tạo là nền giáo dục hiện đại định hướng mạnh mẽ tới sự phát triển kinh tế và cải cách công nghệ kỹ thuật.",
+                      "text": "Nguyên nhân: giáo dục đào tạo là nền {{blank1}} định hướng mạnh mẽ tới sự {{blank2}} và {{blank3}}.",
+                      "keywords": [
+                        {
+                          "id": "q04-s006-k01",
+                          "placeholder": "blank1",
+                          "answer": "giáo dục hiện đại",
+                          "order": 1
+                        },
+                        {
+                          "id": "q04-s006-k02",
+                          "placeholder": "blank2",
+                          "answer": "phát triển kinh tế",
+                          "order": 2
+                        },
+                        {
+                          "id": "q04-s006-k03",
+                          "placeholder": "blank3",
+                          "answer": "cải cách công nghệ kỹ thuật",
+                          "order": 3
+                        }
+                      ]
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q04-s007",
+                      "originalText": "Vai trò của giáo dục đối với sự phục hồi sau chiến tranh và tăng trưởng kinh tế sau đó.",
+                      "text": "Vai trò của giáo dục đối với sự {{blank1}} và {{blank2}} sau đó.",
+                      "keywords": [
+                        {
+                          "id": "q04-s007-k01",
+                          "placeholder": "blank1",
+                          "answer": "phục hồi sau chiến tranh",
+                          "order": 1
+                        },
+                        {
+                          "id": "q04-s007-k02",
+                          "placeholder": "blank2",
+                          "answer": "tăng trưởng kinh tế",
+                          "order": 2
+                        }
+                      ],
+                      "marker": "(3)"
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q04-s008",
+                      "originalText": "Yếu tố thực sự đem lại ánh hào quang cho nền kinh tế sau chiến tranh lại là yếu tố con người,",
+                      "text": "Yếu tố thực sự đem lại ánh hào quang cho nền kinh tế sau chiến tranh lại là {{blank1}},",
+                      "keywords": [
+                        {
+                          "id": "q04-s008-k01",
+                          "placeholder": "blank1",
+                          "answer": "yếu tố con người",
+                          "order": 1
+                        }
+                      ]
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q04-s009",
+                      "originalText": "hay nói cách khác là kỹ năng, tri thức, được đúc kết từ trước chiến tranh.",
+                      "text": "hay nói cách khác là {{blank1}}, được đúc kết từ {{blank2}}.",
+                      "keywords": [
+                        {
+                          "id": "q04-s009-k01",
+                          "placeholder": "blank1",
+                          "answer": "kỹ năng, tri thức",
+                          "order": 1
+                        },
+                        {
+                          "id": "q04-s009-k02",
+                          "placeholder": "blank2",
+                          "answer": "trước chiến tranh",
+                          "order": 2
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "subsection",
+                  "id": "q04-sub03",
+                  "title": "Đào tạo nhân lực trong thời kỳ tăng trưởng:",
+                  "items": [
+                    {
+                      "type": "sentence",
+                      "id": "q04-s010",
+                      "originalText": "Thời kỳ này, bồi dưỡng nhân lực đáp ứng công nghiệp hóa là một yếu tố quan trọng giúp nền kinh tế phát triển cao độ:",
+                      "text": "Thời kỳ này, {{blank1}} đáp ứng {{blank2}} là một yếu tố quan trọng giúp nền kinh tế {{blank3}}:",
+                      "keywords": [
+                        {
+                          "id": "q04-s010-k01",
+                          "placeholder": "blank1",
+                          "answer": "bồi dưỡng nhân lực",
+                          "order": 1
+                        },
+                        {
+                          "id": "q04-s010-k02",
+                          "placeholder": "blank2",
+                          "answer": "công nghiệp hóa",
+                          "order": 2
+                        },
+                        {
+                          "id": "q04-s010-k03",
+                          "placeholder": "blank3",
+                          "answer": "phát triển cao độ",
+                          "order": 3
+                        }
+                      ]
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q04-s011",
+                      "originalText": "giảm nông nghiệp từ 19,2 xuống còn 5,9 (1950-1970), tăng các ngành công nghiệp nặng và các ngành dịch vụ.",
+                      "text": "giảm nông nghiệp từ {{blank1}} xuống còn {{blank2}} ({{blank3}}), tăng các ngành {{blank4}} và các ngành {{blank5}}.",
+                      "keywords": [
+                        {
+                          "id": "q04-s011-k01",
+                          "placeholder": "blank1",
+                          "answer": "19,2",
+                          "order": 1
+                        },
+                        {
+                          "id": "q04-s011-k02",
+                          "placeholder": "blank2",
+                          "answer": "5,9",
+                          "order": 2
+                        },
+                        {
+                          "id": "q04-s011-k03",
+                          "placeholder": "blank3",
+                          "answer": "1950-1970",
+                          "order": 3
+                        },
+                        {
+                          "id": "q04-s011-k04",
+                          "placeholder": "blank4",
+                          "answer": "công nghiệp nặng",
+                          "order": 4
+                        },
+                        {
+                          "id": "q04-s011-k05",
+                          "placeholder": "blank5",
+                          "answer": "dịch vụ",
+                          "order": 5
+                        }
+                      ]
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q04-s012",
+                      "originalText": "Cải cách giáo dục sau chiến tranh thực hiện chế độ 6-3-3 (tiểu học, phổ thông cơ sở và phổ thông trung học) tức là từ 6 tuổi đến 15 tuổi.",
+                      "text": "Cải cách giáo dục sau chiến tranh thực hiện chế độ {{blank1}} ({{blank2}}) tức là từ {{blank3}}.",
+                      "keywords": [
+                        {
+                          "id": "q04-s012-k01",
+                          "placeholder": "blank1",
+                          "answer": "6-3-3",
+                          "order": 1
+                        },
+                        {
+                          "id": "q04-s012-k02",
+                          "placeholder": "blank2",
+                          "answer": "tiểu học, phổ thông cơ sở và phổ thông trung học",
+                          "order": 2
+                        },
+                        {
+                          "id": "q04-s012-k03",
+                          "placeholder": "blank3",
+                          "answer": "6 tuổi đến 15 tuổi",
+                          "order": 3
+                        }
+                      ]
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q04-s013",
+                      "originalText": "Tỷ lệ đi học bậc phổ thông cơ sở trong chế độ mới tương ứng mức tuổi giáo dục bắt buộc, vào năm 1950 (năm Chiêu Hoà 25) đã vượt qua 99%.",
+                      "text": "Tỷ lệ đi học bậc {{blank1}} trong chế độ mới tương ứng mức tuổi {{blank2}}, vào năm {{blank3}} (năm Chiêu Hoà {{blank4}}) đã vượt qua {{blank5}}.",
+                      "keywords": [
+                        {
+                          "id": "q04-s013-k01",
+                          "placeholder": "blank1",
+                          "answer": "phổ thông cơ sở",
+                          "order": 1
+                        },
+                        {
+                          "id": "q04-s013-k02",
+                          "placeholder": "blank2",
+                          "answer": "giáo dục bắt buộc",
+                          "order": 2
+                        },
+                        {
+                          "id": "q04-s013-k03",
+                          "placeholder": "blank3",
+                          "answer": "1950",
+                          "order": 3
+                        },
+                        {
+                          "id": "q04-s013-k04",
+                          "placeholder": "blank4",
+                          "answer": "25",
+                          "order": 4
+                        },
+                        {
+                          "id": "q04-s013-k05",
+                          "placeholder": "blank5",
+                          "answer": "99%",
+                          "order": 5
+                        }
+                      ]
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q04-s014",
+                      "originalText": "Tỷ lệ học lên bậc phổ thông trung học mới đạt 51,5% bị chỉ trích có sự chênh lệch giữa tỷ lệ tại thành phố cao, còn nông thôn thấp",
+                      "text": "Tỷ lệ học lên bậc {{blank1}} mới đạt {{blank2}} bị chỉ trích có sự chênh lệch giữa tỷ lệ tại {{blank3}} cao, còn {{blank4}} thấp",
+                      "keywords": [
+                        {
+                          "id": "q04-s014-k01",
+                          "placeholder": "blank1",
+                          "answer": "phổ thông trung học",
+                          "order": 1
+                        },
+                        {
+                          "id": "q04-s014-k02",
+                          "placeholder": "blank2",
+                          "answer": "51,5%",
+                          "order": 2
+                        },
+                        {
+                          "id": "q04-s014-k03",
+                          "placeholder": "blank3",
+                          "answer": "thành phố",
+                          "order": 3
+                        },
+                        {
+                          "id": "q04-s014-k04",
+                          "placeholder": "blank4",
+                          "answer": "nông thôn",
+                          "order": 4
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "subsection",
+                  "id": "q04-sub04",
+                  "title": "Đào tạo nhân lực thời kỳ kinh tế ổn định:",
+                  "items": [
+                    {
+                      "type": "subsection",
+                      "id": "q04-sub05",
+                      "title": "Nguyên nhân kết thúc thời kỳ tăng trưởng kinh tế cao độ của Nhật Bản là:",
+                      "items": [
+                        {
+                          "type": "sentence",
+                          "id": "q04-s015",
+                          "originalText": "Do yêu cầu cần chế độ kinh tế, xã hội tăng trưởng đi vào thời kỳ chín muồi",
+                          "text": "Do yêu cầu cần chế độ kinh tế, xã hội tăng trưởng đi vào {{blank1}}",
+                          "keywords": [
+                            {
+                              "id": "q04-s015-k01",
+                              "placeholder": "blank1",
+                              "answer": "thời kỳ chín muồi",
+                              "order": 1
+                            }
+                          ],
+                          "marker": "-"
+                        },
+                        {
+                          "type": "sentence",
+                          "id": "q04-s016",
+                          "originalText": "sau khi kết thúc thời kỳ tăng trưởng đuổi kịp các nước Âu Mỹ tới thời điểm đó.",
+                          "text": "sau khi kết thúc thời kỳ tăng trưởng {{blank1}} tới thời điểm đó.",
+                          "keywords": [
+                            {
+                              "id": "q04-s016-k01",
+                              "placeholder": "blank1",
+                              "answer": "đuổi kịp các nước Âu Mỹ",
+                              "order": 1
+                            }
+                          ]
+                        },
+                        {
+                          "type": "sentence",
+                          "id": "q04-s017",
+                          "originalText": "Yêu cầu về tái cơ cấu lại hệ thống sản xuất và chế độ kinh tế phụ thuộc vào xuất khẩu",
+                          "text": "Yêu cầu về {{blank1}} lại hệ thống sản xuất và chế độ kinh tế phụ thuộc vào {{blank2}}",
+                          "keywords": [
+                            {
+                              "id": "q04-s017-k01",
+                              "placeholder": "blank1",
+                              "answer": "tái cơ cấu",
+                              "order": 1
+                            },
+                            {
+                              "id": "q04-s017-k02",
+                              "placeholder": "blank2",
+                              "answer": "xuất khẩu",
+                              "order": 2
+                            }
+                          ],
+                          "marker": "-"
+                        },
+                        {
+                          "type": "sentence",
+                          "id": "q04-s018",
+                          "originalText": "do biến động tỷ giá ngoại tệ từ chế độ tỷ giá cố định sang chế độ tỷ giá biến động trên thị trường theo xu hướng đồng Yên lên cao.",
+                          "text": "do biến động {{blank1}} từ chế độ tỷ giá {{blank2}} sang chế độ tỷ giá {{blank3}} trên thị trường theo xu hướng đồng Yên {{blank4}}.",
+                          "keywords": [
+                            {
+                              "id": "q04-s018-k01",
+                              "placeholder": "blank1",
+                              "answer": "tỷ giá ngoại tệ",
+                              "order": 1
+                            },
+                            {
+                              "id": "q04-s018-k02",
+                              "placeholder": "blank2",
+                              "answer": "cố định",
+                              "order": 2
+                            },
+                            {
+                              "id": "q04-s018-k03",
+                              "placeholder": "blank3",
+                              "answer": "biến động",
+                              "order": 3
+                            },
+                            {
+                              "id": "q04-s018-k04",
+                              "placeholder": "blank4",
+                              "answer": "lên cao",
+                              "order": 4
+                            }
+                          ]
+                        },
+                        {
+                          "type": "sentence",
+                          "id": "q04-s019",
+                          "originalText": "Do giảm dân số lao động gây ra bởi già hóa dân số, ít trẻ em.",
+                          "text": "Do {{blank1}} gây ra bởi {{blank2}}.",
+                          "keywords": [
+                            {
+                              "id": "q04-s019-k01",
+                              "placeholder": "blank1",
+                              "answer": "giảm dân số lao động",
+                              "order": 1
+                            },
+                            {
+                              "id": "q04-s019-k02",
+                              "placeholder": "blank2",
+                              "answer": "già hóa dân số, ít trẻ em",
+                              "order": 2
+                            }
+                          ],
+                          "marker": "-"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q04-s020",
+                      "originalText": "Cuộc khủng hoảng tiền tệ năm 1971 và đồng Yên lên giá nhanh do sự chuyển đổi sang chế độ tỷ giá biến động theo giá thị trường vào năm 1973",
+                      "text": "Cuộc {{blank1}} năm {{blank2}} và đồng Yên lên giá nhanh do sự chuyển đổi sang {{blank3}} theo giá thị trường vào năm {{blank4}}",
+                      "keywords": [
+                        {
+                          "id": "q04-s020-k01",
+                          "placeholder": "blank1",
+                          "answer": "khủng hoảng tiền tệ",
+                          "order": 1
+                        },
+                        {
+                          "id": "q04-s020-k02",
+                          "placeholder": "blank2",
+                          "answer": "1971",
+                          "order": 2
+                        },
+                        {
+                          "id": "q04-s020-k03",
+                          "placeholder": "blank3",
+                          "answer": "chế độ tỷ giá biến động",
+                          "order": 3
+                        },
+                        {
+                          "id": "q04-s020-k04",
+                          "placeholder": "blank4",
+                          "answer": "1973",
+                          "order": 4
+                        }
+                      ]
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q04-s021",
+                      "originalText": "Đồng Yên lên giá cao dẫn đến chi phí nhập khẩu nguyên vật liệu giảm, giá xuất khẩu tính theo đồng USD tăng dẫn tới cạnh tranh quốc tế giảm.",
+                      "text": "Đồng Yên {{blank1}} dẫn đến chi phí nhập khẩu nguyên vật liệu {{blank2}}, giá xuất khẩu tính theo đồng USD {{blank3}} dẫn tới cạnh tranh quốc tế {{blank4}}.",
+                      "keywords": [
+                        {
+                          "id": "q04-s021-k01",
+                          "placeholder": "blank1",
+                          "answer": "lên giá cao",
+                          "order": 1
+                        },
+                        {
+                          "id": "q04-s021-k02",
+                          "placeholder": "blank2",
+                          "answer": "giảm",
+                          "order": 2
+                        },
+                        {
+                          "id": "q04-s021-k03",
+                          "placeholder": "blank3",
+                          "answer": "tăng",
+                          "order": 3
+                        },
+                        {
+                          "id": "q04-s021-k04",
+                          "placeholder": "blank4",
+                          "answer": "giảm",
+                          "order": 4
+                        }
+                      ]
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q04-s022",
+                      "originalText": "Sự thay đổi này khiến các doanh nghiệp sản xuất phải di chuyển địa điểm sản xuất ra nước ngoài.",
+                      "text": "Sự thay đổi này khiến các doanh nghiệp sản xuất phải di chuyển {{blank1}} ra {{blank2}}.",
+                      "keywords": [
+                        {
+                          "id": "q04-s022-k01",
+                          "placeholder": "blank1",
+                          "answer": "địa điểm sản xuất",
+                          "order": 1
+                        },
+                        {
+                          "id": "q04-s022-k02",
+                          "placeholder": "blank2",
+                          "answer": "nước ngoài",
+                          "order": 2
+                        }
+                      ]
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q04-s023",
+                      "originalText": "Điểm đến trước tiên là các nước công nghiệp NICs (Hàn Quốc, Đài Loan, Singapore) và các nước ASEAN",
+                      "text": "Điểm đến trước tiên là các nước công nghiệp {{blank1}} ({{blank2}}) và các nước {{blank3}}",
+                      "keywords": [
+                        {
+                          "id": "q04-s023-k01",
+                          "placeholder": "blank1",
+                          "answer": "NICs",
+                          "order": 1
+                        },
+                        {
+                          "id": "q04-s023-k02",
+                          "placeholder": "blank2",
+                          "answer": "Hàn Quốc, Đài Loan, Singapore",
+                          "order": 2
+                        },
+                        {
+                          "id": "q04-s023-k03",
+                          "placeholder": "blank3",
+                          "answer": "ASEAN",
+                          "order": 3
+                        }
+                      ]
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q04-s024",
+                      "originalText": "Cuộc khủng hoảng tiền tệ năm 1971 và đồng Yên lên giá nhanh do sự chuyển đổi sang chế độ tỷ giá biến động theo giá thị trường vào năm 1973",
+                      "text": "Cuộc {{blank1}} năm {{blank2}} và đồng Yên lên giá nhanh do sự chuyển đổi sang {{blank3}} theo giá thị trường vào năm {{blank4}}",
+                      "keywords": [
+                        {
+                          "id": "q04-s024-k01",
+                          "placeholder": "blank1",
+                          "answer": "khủng hoảng tiền tệ",
+                          "order": 1
+                        },
+                        {
+                          "id": "q04-s024-k02",
+                          "placeholder": "blank2",
+                          "answer": "1971",
+                          "order": 2
+                        },
+                        {
+                          "id": "q04-s024-k03",
+                          "placeholder": "blank3",
+                          "answer": "chế độ tỷ giá biến động",
+                          "order": 3
+                        },
+                        {
+                          "id": "q04-s024-k04",
+                          "placeholder": "blank4",
+                          "answer": "1973",
+                          "order": 4
+                        }
+                      ]
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q04-s025",
+                      "originalText": "Đồng Yên lên giá cao dẫn đến chi phí nhập khẩu nguyên vật liệu giảm, giá xuất khẩu tính theo đồng USD tăng dẫn tới cạnh tranh quốc tế giảm.",
+                      "text": "Đồng Yên {{blank1}} dẫn đến chi phí nhập khẩu nguyên vật liệu {{blank2}}, giá xuất khẩu tính theo đồng USD {{blank3}} dẫn tới cạnh tranh quốc tế {{blank4}}.",
+                      "keywords": [
+                        {
+                          "id": "q04-s025-k01",
+                          "placeholder": "blank1",
+                          "answer": "lên giá cao",
+                          "order": 1
+                        },
+                        {
+                          "id": "q04-s025-k02",
+                          "placeholder": "blank2",
+                          "answer": "giảm",
+                          "order": 2
+                        },
+                        {
+                          "id": "q04-s025-k03",
+                          "placeholder": "blank3",
+                          "answer": "tăng",
+                          "order": 3
+                        },
+                        {
+                          "id": "q04-s025-k04",
+                          "placeholder": "blank4",
+                          "answer": "giảm",
+                          "order": 4
+                        }
+                      ]
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q04-s026",
+                      "originalText": "Sự thay đổi này khiến các doanh nghiệp sản xuất phải di chuyển địa điểm sản xuất ra nước ngoài.",
+                      "text": "Sự thay đổi này khiến các doanh nghiệp sản xuất phải di chuyển {{blank1}} ra {{blank2}}.",
+                      "keywords": [
+                        {
+                          "id": "q04-s026-k01",
+                          "placeholder": "blank1",
+                          "answer": "địa điểm sản xuất",
+                          "order": 1
+                        },
+                        {
+                          "id": "q04-s026-k02",
+                          "placeholder": "blank2",
+                          "answer": "nước ngoài",
+                          "order": 2
+                        }
+                      ]
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q04-s027",
+                      "originalText": "Điểm đến trước tiên là các nước công nghiệp NICs (Hàn Quốc, Đài Loan, Singapore) và các nước ASEAN",
+                      "text": "Điểm đến trước tiên là các nước công nghiệp {{blank1}} ({{blank2}}) và các nước {{blank3}}",
+                      "keywords": [
+                        {
+                          "id": "q04-s027-k01",
+                          "placeholder": "blank1",
+                          "answer": "NICs",
+                          "order": 1
+                        },
+                        {
+                          "id": "q04-s027-k02",
+                          "placeholder": "blank2",
+                          "answer": "Hàn Quốc, Đài Loan, Singapore",
+                          "order": 2
+                        },
+                        {
+                          "id": "q04-s027-k03",
+                          "placeholder": "blank3",
+                          "answer": "ASEAN",
+                          "order": 3
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "subsection",
+                  "id": "q04-sub06",
+                  "title": "Giáo dục đào tạo giai đoạn thoái trào kinh tế:",
+                  "items": [
+                    {
+                      "type": "sentence",
+                      "id": "q04-s028",
+                      "originalText": "Sau khi nền kinh tế bong bóng sụp đổ vào đầu niên độ 1990 cho tới nay, Nhật Bản bước vào thời kỳ kinh tế suy thoái",
+                      "text": "Sau khi nền {{blank1}} sụp đổ vào đầu niên độ {{blank2}} cho tới nay, Nhật Bản bước vào thời kỳ {{blank3}}",
+                      "keywords": [
+                        {
+                          "id": "q04-s028-k01",
+                          "placeholder": "blank1",
+                          "answer": "kinh tế bong bóng",
+                          "order": 1
+                        },
+                        {
+                          "id": "q04-s028-k02",
+                          "placeholder": "blank2",
+                          "answer": "1990",
+                          "order": 2
+                        },
+                        {
+                          "id": "q04-s028-k03",
+                          "placeholder": "blank3",
+                          "answer": "kinh tế suy thoái",
+                          "order": 3
+                        }
+                      ]
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q04-s029",
+                      "originalText": "-> tỷ lệ thất nghiệp gia tăng, tình hình các ngành công nghiệp bỏ trống",
+                      "text": "-> tỷ lệ {{blank1}} gia tăng, tình hình các ngành công nghiệp {{blank2}}",
+                      "keywords": [
+                        {
+                          "id": "q04-s029-k01",
+                          "placeholder": "blank1",
+                          "answer": "thất nghiệp",
+                          "order": 1
+                        },
+                        {
+                          "id": "q04-s029-k02",
+                          "placeholder": "blank2",
+                          "answer": "bỏ trống",
+                          "order": 2
+                        }
+                      ]
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q04-s030",
+                      "originalText": "-> hình thức tuyển dụng cũng thay đổi, thời đại trước kia là thời đại tuyển dụng suốt đời sang chế độ tuyển dụng nhân viên không chính thức",
+                      "text": "-> hình thức tuyển dụng cũng thay đổi, thời đại trước kia là thời đại {{blank1}} sang chế độ {{blank2}}",
+                      "keywords": [
+                        {
+                          "id": "q04-s030-k01",
+                          "placeholder": "blank1",
+                          "answer": "tuyển dụng suốt đời",
+                          "order": 1
+                        },
+                        {
+                          "id": "q04-s030-k02",
+                          "placeholder": "blank2",
+                          "answer": "tuyển dụng nhân viên không chính thức",
+                          "order": 2
+                        }
+                      ]
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q04-s031",
+                      "originalText": "Trong tình hình biến đổi này, xu hướng học vị cao ngày càng gia tăng.",
+                      "text": "Trong tình hình biến đổi này, xu hướng {{blank1}} ngày càng {{blank2}}.",
+                      "keywords": [
+                        {
+                          "id": "q04-s031-k01",
+                          "placeholder": "blank1",
+                          "answer": "học vị cao",
+                          "order": 1
+                        },
+                        {
+                          "id": "q04-s031-k02",
+                          "placeholder": "blank2",
+                          "answer": "gia tăng",
+                          "order": 2
+                        }
+                      ]
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q04-s032",
+                      "originalText": "Việc bồi dưỡng nhân lực trong trường học không chỉ cần thời gian,",
+                      "text": "Việc {{blank1}} trong trường học không chỉ cần {{blank2}},",
+                      "keywords": [
+                        {
+                          "id": "q04-s032-k01",
+                          "placeholder": "blank1",
+                          "answer": "bồi dưỡng nhân lực",
+                          "order": 1
+                        },
+                        {
+                          "id": "q04-s032-k02",
+                          "placeholder": "blank2",
+                          "answer": "thời gian",
+                          "order": 2
+                        }
+                      ]
+                    },
+                    {
+                      "type": "sentence",
+                      "id": "q04-s033",
+                      "originalText": "mà cả về chất và lượng nhân sự này trải qua 40 năm, sau đó đem lại hiệu quả cho sự phát triển kinh tế Nhật Bản.",
+                      "text": "mà cả về {{blank1}} nhân sự này trải qua {{blank2}}, sau đó đem lại hiệu quả cho sự {{blank3}} Nhật Bản.",
+                      "keywords": [
+                        {
+                          "id": "q04-s033-k01",
+                          "placeholder": "blank1",
+                          "answer": "chất và lượng",
+                          "order": 1
+                        },
+                        {
+                          "id": "q04-s033-k02",
+                          "placeholder": "blank2",
+                          "answer": "40 năm",
+                          "order": 2
+                        },
+                        {
+                          "id": "q04-s033-k03",
+                          "placeholder": "blank3",
+                          "answer": "phát triển kinh tế",
+                          "order": 3
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sourceNotes": [
+        {
+          "type": "duplicate",
+          "message": "Câu lặp nguyên văn trong cùng đề, được giữ đủ: Cuộc khủng hoảng tiền tệ năm 1971 và đồng Yên lên giá nhanh do sự chuyển đổi sang chế độ tỷ giá biến động theo giá thị trường vào năm 1973",
+          "itemIds": [
+            "q04-s020",
+            "q04-s024"
+          ]
+        },
+        {
+          "type": "duplicate",
+          "message": "Câu lặp nguyên văn trong cùng đề, được giữ đủ: Đồng Yên lên giá cao dẫn đến chi phí nhập khẩu nguyên vật liệu giảm, giá xuất khẩu tính theo đồng USD tăng dẫn tới cạnh tranh quốc tế giảm.",
+          "itemIds": [
+            "q04-s021",
+            "q04-s025"
+          ]
+        },
+        {
+          "type": "duplicate",
+          "message": "Câu lặp nguyên văn trong cùng đề, được giữ đủ: Sự thay đổi này khiến các doanh nghiệp sản xuất phải di chuyển địa điểm sản xuất ra nước ngoài.",
+          "itemIds": [
+            "q04-s022",
+            "q04-s026"
+          ]
+        },
+        {
+          "type": "duplicate",
+          "message": "Câu lặp nguyên văn trong cùng đề, được giữ đủ: Điểm đến trước tiên là các nước công nghiệp NICs (Hàn Quốc, Đài Loan, Singapore) và các nước ASEAN",
+          "itemIds": [
+            "q04-s023",
+            "q04-s027"
+          ]
+        },
+        {
+          "type": "fact-check",
+          "message": "Chế độ 6-3-3 kéo dài đến khoảng 18 tuổi; mốc 6 đến 15 tuổi là giai đoạn giáo dục bắt buộc (6-3).",
+          "itemIds": [
+            "q04-s012"
+          ]
+        },
+        {
+          "type": "confirm",
+          "message": "Số liệu nông nghiệp 19,2 xuống 5,9 thiếu đơn vị.",
+          "itemIds": [
+            "q04-s011"
+          ]
+        }
+      ]
+    }
+  ],
+  "statistics": {
+    "totalQuestions": 4,
+    "totalSections": 12,
+    "totalSubsections": 29,
+    "totalSentences": 161,
+    "totalKeywords": 370,
+    "averageKeywordsPerSentence": 2.3,
+    "singleKeywordSentences": 32,
+    "multiKeywordSentences": 129,
+    "totalNotes": 18,
+    "totalExamples": 3,
+    "referenceOnlyExamples": 1,
+    "exactReconstructions": 161,
+    "dataErrors": 0
+  }
+}

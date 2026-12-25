@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Game - Ôn tập tự luận</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <div id="home-screen" class="home-screen">
+    <div class="home-inner">
+      <header class="home-header">
+        <h1 class="home-title">Study Game</h1>
+        <p class="home-subtitle">Chọn phương pháp ôn tập câu hỏi tự luận</p>
+      </header>
+
+      <div class="game-list">
+        <section class="game-option">
+          <div class="game-option-body">
+            <h2 class="game-option-title">Game 1 — Keyword Completion</h2>
+            <p class="game-option-desc">Điền từ khóa vào chỗ trống. Ghi nhớ các kiến thức quan trọng.</p>
+          </div>
+          <button id="start-keyword-btn" class="btn btn-primary" type="button">Bắt đầu</button>
+        </section>
+
+        <section class="game-option">
+          <div class="game-option-body">
+            <h2 class="game-option-title">Game 2 — Sentence Builder</h2>
+            <p class="game-option-desc">Sắp xếp các cụm từ thành câu văn hoàn chỉnh. Ghi nhớ toàn bộ nội dung câu văn.</p>
+          </div>
+          <button id="start-builder-btn" class="btn btn-primary" type="button">Bắt đầu</button>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div id="app-shell" class="app-shell" hidden>
+    <header class="app-header">
+      <div class="header-top">
+        <div class="header-left">
+          <button id="back-home-btn" class="btn btn-secondary btn-back" type="button">← Trò chơi</button>
+          <span id="game-mode-label" class="app-title">Keyword Completion</span>
+        </div>
+        <div class="header-controls">
+          <label class="sr-only" for="question-select">Chọn đề bài</label>
+          <select id="question-select" class="question-select" aria-label="Chọn đề bài"></select>
+          <button id="reset-btn" class="btn btn-secondary btn-reset" type="button">Reset</button>
+        </div>
+      </div>
+
+      <div class="progress-row">
+        <div class="progress-bar-track" aria-hidden="true">
+          <div id="progress-bar-fill" class="progress-bar-fill"></div>
+        </div>
+        <div class="progress-stats">
+          <span id="progress-count">0/0 câu</span>
+          <span id="progress-percent">0%</span>
+        </div>
+      </div>
+
+      <section class="prompt-box" aria-label="Đề bài">
+        <p id="question-prompt" class="question-prompt">Đang tải dữ liệu...</p>
+      </section>
+    </header>
+
+    <main id="lyrics-container" class="lyrics-container" aria-live="polite">
+      <div id="status-message" class="status-message">Đang tải câu hỏi...</div>
+    </main>
+
+    <footer id="study-footer" class="study-footer">
+      <div id="word-bank" class="word-bank" aria-label="Word Bank"></div>
+      <div class="nav-bar">
+        <button id="prev-btn" class="btn btn-secondary" type="button">Previous</button>
+        <span id="keyword-progress" class="keyword-progress">0/0</span>
+        <button id="next-btn" class="btn btn-primary" type="button">Next</button>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
